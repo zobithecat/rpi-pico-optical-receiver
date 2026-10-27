@@ -1,0 +1,6 @@
+STREAM START fs=48002.0 std=48000 T=162.754 ns clkdiv=4.0688 format=s16le-stereo
+STREAM END secs=10.03 frames_sent=481246 frames=481247 subframes=962496 B=2507 runs=33178758 invalid=0 parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 frame_overruns=0 run_overruns=0 pio_rxstall=0 core1_busy=70.5%
+captured 1924984 bytes = 481246 frames (10.03 s) -> roundtrip/cap_ac3.raw
+word compare: aligned at file byte 171528, compared 962492 words, mismatched 0 (0 trailing bytes beyond file end)
+codec compare: 313 packets demuxed, first = original packet #28, 313/313 identical to the original sequence
+ROUNDTRIP PASS

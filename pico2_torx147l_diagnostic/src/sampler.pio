@@ -1,0 +1,21 @@
+; Fixed-rate 1-bit sampler.
+; One `in pins, 1` per PIO clock. With clkdiv = 1 the pin is sampled once per
+; clk_sys cycle (6.667 ns at 150 MHz). Autopush every 32 samples; DMA drains
+; the RX FIFO. Shift right, so bit 0 of each word is the oldest sample.
+
+.program sampler
+.wrap_target
+    in pins, 1
+.wrap
+
+% c-sdk {
+static inline void sampler_program_init(PIO pio, uint sm, uint offset, uint pin) {
+    pio_sm_config c = sampler_program_get_default_config(offset);
+    sm_config_set_in_pins(&c, pin);
+    sm_config_set_in_shift(&c, true, true, 32);
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);
+    sm_config_set_clkdiv_int_frac(&c, 1, 0);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, false);
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

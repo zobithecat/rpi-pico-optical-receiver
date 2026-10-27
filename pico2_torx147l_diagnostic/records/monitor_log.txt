@@ -1,0 +1,731 @@
+19:26:46 --- monitor start (900s)
+19:26:46 [port open /dev/cu.usbmodem101]
+19:26:48 #608 NO SIGNAL | line constant LOW | edges/s=0
+19:26:49 #609 NO SIGNAL | line constant LOW | edges/s=0
+19:26:50 #610 NO SIGNAL | line constant LOW | edges/s=0
+19:26:51 #611 NO SIGNAL | line constant LOW | edges/s=0
+19:26:52 #612 NO SIGNAL | line constant LOW | edges/s=0
+19:26:53 #613 NO SIGNAL | line constant LOW | edges/s=0
+19:26:54 #614 NO SIGNAL | line constant LOW | edges/s=0
+19:26:55 #615 NO SIGNAL | line constant LOW | edges/s=0
+19:26:56 #616 NO SIGNAL | line constant LOW | edges/s=0
+19:26:57 #617 NO SIGNAL | line constant LOW | edges/s=0
+19:26:58 #618 NO SIGNAL | line constant LOW | edges/s=0
+19:26:59 #619 NO SIGNAL | line constant LOW | edges/s=0
+19:27:00 #620 NO SIGNAL | line constant LOW | edges/s=0
+19:27:01 #621 NO SIGNAL | line constant LOW | edges/s=0
+19:27:02 #622 NO SIGNAL | line constant LOW | edges/s=0
+19:27:03 #623 NO SIGNAL | line constant LOW | edges/s=0
+19:27:04 #624 NO SIGNAL | line constant LOW | edges/s=0
+19:27:05 #625 NO SIGNAL | line constant LOW | edges/s=0
+19:27:06 #626 NO SIGNAL | line constant LOW | edges/s=0
+19:27:07 #627 NO SIGNAL | line constant LOW | edges/s=0
+19:27:08 #628 NO SIGNAL | line constant LOW | edges/s=0
+19:27:09 #629 NO SIGNAL | line constant LOW | edges/s=0
+19:27:10 #630 NO SIGNAL | line constant LOW | edges/s=0
+19:27:11 #631 NO SIGNAL | line constant LOW | edges/s=0
+19:27:12 #632 NO SIGNAL | line constant LOW | edges/s=0
+19:27:13 #633 NO SIGNAL | line constant LOW | edges/s=0
+19:27:14 #634 NO SIGNAL | line constant LOW | edges/s=0
+19:27:15 #635 NO SIGNAL | line constant LOW | edges/s=0
+19:27:16 #636 NO SIGNAL | line constant LOW | edges/s=0
+19:27:17 #637 NO SIGNAL | line constant LOW | edges/s=0
+19:27:18 #638 NO SIGNAL | line constant LOW | edges/s=0
+19:27:19 #639 NO SIGNAL | line constant LOW | edges/s=0
+19:27:20 #640 NO SIGNAL | line constant LOW | edges/s=0
+19:27:21 #641 NO SIGNAL | line constant LOW | edges/s=0
+19:27:22 #642 NO SIGNAL | line constant LOW | edges/s=0
+19:27:23 #643 NO SIGNAL | line constant LOW | edges/s=0
+19:27:24 #644 NO SIGNAL | line constant LOW | edges/s=0
+19:27:25 #645 NO SIGNAL | line constant LOW | edges/s=0
+19:27:26 #646 NO SIGNAL | line constant LOW | edges/s=0
+19:27:27 #647 NO SIGNAL | line constant LOW | edges/s=0
+19:27:28 #648 NO SIGNAL | line constant LOW | edges/s=0
+19:27:29 #649 NO SIGNAL | line constant LOW | edges/s=0
+19:27:30 #650 NO SIGNAL | line constant LOW | edges/s=0
+19:27:31 #651 NO SIGNAL | line constant LOW | edges/s=0
+19:27:32 #652 NO SIGNAL | line constant LOW | edges/s=0
+19:27:33 #653 NO SIGNAL | line constant LOW | edges/s=0
+19:27:34 #654 NO SIGNAL | line constant LOW | edges/s=0
+19:27:35 #655 NO SIGNAL | line constant LOW | edges/s=0
+19:27:36 #656 NO SIGNAL | line constant LOW | edges/s=0
+19:27:37 #657 NO SIGNAL | line constant LOW | edges/s=0
+19:27:38 #658 NO SIGNAL | line constant LOW | edges/s=0
+19:27:39 #659 NO SIGNAL | line constant LOW | edges/s=0
+19:27:40 #660 NO SIGNAL | line constant LOW | edges/s=0
+19:27:41 #661 NO SIGNAL | line constant LOW | edges/s=0
+19:27:42 #662 NO SIGNAL | line constant LOW | edges/s=0
+19:27:43 #663 NO SIGNAL | line constant LOW | edges/s=0
+19:27:44 #664 NO SIGNAL | line constant LOW | edges/s=0
+19:27:45 #665 NO SIGNAL | line constant LOW | edges/s=0
+19:27:46 #666 NO SIGNAL | line constant LOW | edges/s=0
+19:27:47 #667 NO SIGNAL | line constant LOW | edges/s=0
+19:27:48 #668 NO SIGNAL | line constant LOW | edges/s=0
+19:27:49 #669 NO SIGNAL | line constant LOW | edges/s=0
+19:27:50 #670 NO SIGNAL | line constant LOW | edges/s=0
+19:27:51 #671 NO SIGNAL | line constant LOW | edges/s=0
+19:27:52 #672 NO SIGNAL | line constant LOW | edges/s=0
+19:27:53 #673 NO SIGNAL | line constant LOW | edges/s=0
+19:27:54 #674 NO SIGNAL | line constant LOW | edges/s=0
+19:27:55 #675 NO SIGNAL | line constant LOW | edges/s=0
+19:27:56 #676 NO SIGNAL | line constant LOW | edges/s=0
+19:27:57 #677 NO SIGNAL | line constant LOW | edges/s=0
+19:27:58 #678 NO SIGNAL | line constant LOW | edges/s=0
+19:27:59 #679 NO SIGNAL | line constant LOW | edges/s=0
+19:28:00 #680 NO SIGNAL | line constant LOW | edges/s=0
+19:28:01 #681 NO SIGNAL | line constant LOW | edges/s=0
+19:28:02 #682 NO SIGNAL | line constant LOW | edges/s=0
+19:28:03 #683 NO SIGNAL | line constant LOW | edges/s=0
+19:28:04 #684 NO SIGNAL | line constant LOW | edges/s=0
+19:28:05 #685 NO SIGNAL | line constant LOW | edges/s=0
+19:28:06 #686 NO SIGNAL | line constant LOW | edges/s=0
+19:28:07 #687 NO SIGNAL | line constant LOW | edges/s=0
+19:28:08 #688 NO SIGNAL | line constant LOW | edges/s=0
+19:28:09 #689 NO SIGNAL | line constant LOW | edges/s=0
+19:28:10 #690 NO SIGNAL | line constant LOW | edges/s=0
+19:28:11 #691 NO SIGNAL | line constant LOW | edges/s=0
+19:28:12 #692 NO SIGNAL | line constant LOW | edges/s=0
+19:28:13 #693 NO SIGNAL | line constant LOW | edges/s=0
+19:28:14 #694 NO SIGNAL | line constant LOW | edges/s=0
+19:28:15 #695 NO SIGNAL | line constant LOW | edges/s=0
+19:28:16 #696 NO SIGNAL | line constant LOW | edges/s=0
+19:28:17 #697 NO SIGNAL | line constant LOW | edges/s=0
+19:28:18 #698 NO SIGNAL | line constant LOW | edges/s=0
+19:28:19 #699 NO SIGNAL | line constant LOW | edges/s=0
+19:28:20 #700 NO SIGNAL | line constant LOW | edges/s=0
+19:28:21 #701 NO SIGNAL | line constant LOW | edges/s=0
+19:28:22 #702 NO SIGNAL | line constant LOW | edges/s=0
+19:28:23 #703 NO SIGNAL | line constant LOW | edges/s=0
+19:28:24 #704 NO SIGNAL | line constant LOW | edges/s=0
+19:28:25 #705 NO SIGNAL | line constant LOW | edges/s=0
+19:28:26 #706 NO SIGNAL | line constant LOW | edges/s=0
+19:28:27 #707 NO SIGNAL | line constant LOW | edges/s=0
+19:28:28 #708 NO SIGNAL | line constant LOW | edges/s=0
+19:28:29 #709 NO SIGNAL | line constant LOW | edges/s=0
+19:28:30 #710 NO SIGNAL | line constant LOW | edges/s=0
+19:28:31 #711 NO SIGNAL | line constant LOW | edges/s=0
+19:28:32 #712 NO SIGNAL | line constant LOW | edges/s=0
+19:28:33 #713 NO SIGNAL | line constant LOW | edges/s=0
+19:28:34 #714 NO SIGNAL | line constant LOW | edges/s=0
+19:28:35 #715 NO SIGNAL | line constant LOW | edges/s=0
+19:28:36 #716 NO SIGNAL | line constant LOW | edges/s=0
+19:28:37 #717 NO SIGNAL | line constant LOW | edges/s=0
+19:28:38 #718 NO SIGNAL | line constant LOW | edges/s=0
+19:28:39 #719 NO SIGNAL | line constant LOW | edges/s=0
+19:28:40 #720 NO SIGNAL | line constant LOW | edges/s=0
+19:28:41 #721 NO SIGNAL | line constant LOW | edges/s=0
+19:28:42 #722 NO SIGNAL | line constant LOW | edges/s=0
+19:28:43 #723 NO SIGNAL | line constant LOW | edges/s=0
+19:28:44 #724 NO SIGNAL | line constant LOW | edges/s=0
+19:28:45 #725 NO SIGNAL | line constant LOW | edges/s=0
+19:28:46 #726 NO SIGNAL | line constant LOW | edges/s=0
+19:28:47 #727 NO SIGNAL | line constant LOW | edges/s=0
+19:28:48 #728 NO SIGNAL | line constant LOW | edges/s=0
+19:28:49 #729 NO SIGNAL | line constant LOW | edges/s=0
+19:28:50 #730 NO SIGNAL | line constant LOW | edges/s=0
+19:28:51 #731 NO SIGNAL | line constant LOW | edges/s=0
+19:28:52 #732 NO SIGNAL | line constant LOW | edges/s=0
+19:28:53 #733 NO SIGNAL | line constant LOW | edges/s=0
+19:28:54 #734 NO SIGNAL | line constant LOW | edges/s=0
+19:28:55 #735 NO SIGNAL | line constant LOW | edges/s=0
+19:28:56 #736 NO SIGNAL | line constant LOW | edges/s=0
+19:28:57 #737 NO SIGNAL | line constant LOW | edges/s=0
+19:28:58 #738 NO SIGNAL | line constant LOW | edges/s=0
+19:28:59 #739 NO SIGNAL | line constant LOW | edges/s=0
+19:29:00 #740 NO SIGNAL | line constant LOW | edges/s=0
+19:29:01 #741 NO SIGNAL | line constant LOW | edges/s=0
+19:29:02 #742 NO SIGNAL | line constant LOW | edges/s=0
+19:29:03 #743 NO SIGNAL | line constant LOW | edges/s=0
+19:29:04 #744 NO SIGNAL | line constant LOW | edges/s=0
+19:29:05 #745 NO SIGNAL | line constant LOW | edges/s=0
+19:29:06 #746 NO SIGNAL | line constant LOW | edges/s=0
+19:29:07 #747 NO SIGNAL | line constant LOW | edges/s=0
+19:29:08 #748 NO SIGNAL | line constant LOW | edges/s=0
+19:29:09 #749 NO SIGNAL | line constant LOW | edges/s=0
+19:29:10 #750 NO SIGNAL | line constant LOW | edges/s=0
+19:29:11 #751 NO SIGNAL | line constant LOW | edges/s=0
+19:29:12 #752 NO SIGNAL | line constant LOW | edges/s=0
+19:29:13 #753 NO SIGNAL | line constant LOW | edges/s=0
+19:29:14 #754 NO SIGNAL | line constant LOW | edges/s=0
+19:29:15 #755 NO SIGNAL | line constant LOW | edges/s=0
+19:29:16 #756 NO SIGNAL | line constant LOW | edges/s=0
+19:29:17 #757 NO SIGNAL | line constant LOW | edges/s=0
+19:29:18 #758 NO SIGNAL | line constant LOW | edges/s=0
+19:29:19 #759 NO SIGNAL | line constant LOW | edges/s=0
+19:29:20 #760 NO SIGNAL | line constant LOW | edges/s=0
+19:29:21 #761 NO SIGNAL | line constant LOW | edges/s=0
+19:29:22 #762 NO SIGNAL | line constant LOW | edges/s=0
+19:29:23 #763 NO SIGNAL | line constant LOW | edges/s=0
+19:29:24 [port lost - USB disconnected?]
+19:29:29 [port open /dev/cu.usbmodem101]
+19:29:29 #764 NO SIGNAL | line constant LOW | edges/s=0
+19:29:30 #1 NO SIGNAL | line constant LOW | edges/s=0
+19:29:31 #2 NO SIGNAL | line constant LOW | edges/s=0
+19:29:32 #3 NO SIGNAL | line constant LOW | edges/s=0
+19:29:33 #4 NO SIGNAL | line constant LOW | edges/s=0
+19:29:34 #5 NO SIGNAL | line constant LOW | edges/s=0
+19:29:35 #6 NO SIGNAL | line constant LOW | edges/s=0
+19:29:36 #7 NO SIGNAL | line constant LOW | edges/s=0
+19:29:37 #8 NO SIGNAL | line constant LOW | edges/s=0
+19:29:38 #9 NO SIGNAL | line constant LOW | edges/s=0
+19:29:39 #10 NO SIGNAL | line constant LOW | edges/s=0
+19:29:40 #11 NO SIGNAL | line constant LOW | edges/s=0
+19:29:41 #12 NO SIGNAL | line constant LOW | edges/s=0
+19:29:42 #13 NO SIGNAL | line constant LOW | edges/s=0
+19:29:43 #14 NO SIGNAL | line constant LOW | edges/s=0
+19:29:44 #15 NO SIGNAL | line constant LOW | edges/s=0
+19:29:45 #16 NO SIGNAL | line constant LOW | edges/s=0
+19:29:46 #17 NO SIGNAL | line constant LOW | edges/s=0
+19:29:47 #18 NO SIGNAL | line constant LOW | edges/s=0
+19:29:48 #19 NO SIGNAL | line constant LOW | edges/s=0
+19:29:49 #20 NO SIGNAL | line constant LOW | edges/s=0
+19:29:50 #21 NO SIGNAL | line constant LOW | edges/s=0
+19:29:51 #22 NO SIGNAL | line constant LOW | edges/s=0
+19:29:52 #23 NO SIGNAL | line constant LOW | edges/s=0
+19:29:53 #24 NO SIGNAL | line constant LOW | edges/s=0
+19:29:54 #25 NO SIGNAL | line constant LOW | edges/s=0
+19:29:55 #26 NO SIGNAL | line constant LOW | edges/s=0
+19:29:56 #27 NO SIGNAL | line constant LOW | edges/s=0
+19:29:57 #28 NO SIGNAL | line constant LOW | edges/s=0
+19:29:58 #29 NO SIGNAL | line constant LOW | edges/s=0
+19:29:59 #30 INPUT ACTIVITY | estimated cell < 3 samples (too short to classify) | edges/s=16707730 | run ns p1/p50/p99=53.3/60.0/66.7
+19:30:00 #31 INPUT ACTIVITY | estimated cell < 3 samples (too short to classify) | edges/s=16706944 | run ns p1/p50/p99=53.3/60.0/66.7
+19:30:01 #32 INPUT ACTIVITY | estimated cell < 3 samples (too short to classify) | edges/s=16707587 | run ns p1/p50/p99=53.3/60.0/66.7
+19:30:02 #33 INPUT ACTIVITY | estimated cell < 3 samples (too short to classify) | edges/s=16720176 | run ns p1/p50/p99=53.3/60.0/66.7
+19:30:03 #34 INPUT ACTIVITY | estimated cell < 3 samples (too short to classify) | edges/s=16707015 | run ns p1/p50/p99=53.3/60.0/66.7
+19:30:04 #35 INPUT ACTIVITY | estimated cell < 3 samples (too short to classify) | edges/s=16707301 | run ns p1/p50/p99=53.3/60.0/66.7
+19:30:05 #36 INPUT ACTIVITY | estimated cell < 3 samples (too short to classify) | edges/s=62566352 | run ns p1/p50/p99=13.3/13.3/20.0
+19:50:43 --- monitor start (1500s)
+19:50:43 [port open /dev/cu.usbmodem101]
+19:50:45 #8 NO SIGNAL | line constant LOW | edges/s=0
+19:50:46 #9 NO SIGNAL | line constant LOW | edges/s=0
+19:50:47 #10 NO SIGNAL | line constant LOW | edges/s=0
+19:50:48 #11 NO SIGNAL | line constant LOW | edges/s=0
+19:50:49 #12 NO SIGNAL | line constant LOW | edges/s=0
+19:50:50 #13 NO SIGNAL | line constant LOW | edges/s=0
+19:50:51 #14 NO SIGNAL | line constant LOW | edges/s=0
+19:50:52 #15 NO SIGNAL | line constant LOW | edges/s=0
+19:50:53 #16 NO SIGNAL | line constant LOW | edges/s=0
+19:50:54 #17 NO SIGNAL | line constant LOW | edges/s=0
+19:50:55 #18 NO SIGNAL | line constant LOW | edges/s=0
+19:50:56 #19 NO SIGNAL | line constant LOW | edges/s=0
+19:50:57 #20 NO SIGNAL | line constant LOW | edges/s=0
+19:50:58 #21 NO SIGNAL | line constant LOW | edges/s=0
+19:50:59 #22 NO SIGNAL | line constant LOW | edges/s=0
+19:51:00 #23 NO SIGNAL | line constant LOW | edges/s=0
+19:51:01 #24 NO SIGNAL | line constant LOW | edges/s=0
+19:51:02 #25 NO SIGNAL | line constant LOW | edges/s=0
+19:51:03 #26 NO SIGNAL | line constant LOW | edges/s=0
+19:51:04 #27 NO SIGNAL | line constant LOW | edges/s=0
+19:51:05 #28 NO SIGNAL | line constant LOW | edges/s=0
+19:51:06 #29 NO SIGNAL | line constant LOW | edges/s=0
+19:51:07 #30 NO SIGNAL | line constant LOW | edges/s=0
+19:51:08 #31 NO SIGNAL | line constant LOW | edges/s=0
+19:51:09 #32 NO SIGNAL | line constant LOW | edges/s=0
+19:51:10 #33 NO SIGNAL | line constant LOW | edges/s=0
+19:51:11 #34 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=160.0/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:12 #35 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=160.0/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:13 #36 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867674 | run ns p1/p50/p99=160.0/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:14 #37 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868532 | run ns p1/p50/p99=160.0/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:15 #38 S/PDIF WITH ERRORS | framing/parity errors present | edges/s=3867531 | run ns p1/p50/p99=160.0/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:16 #39 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868818 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:17 #40 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867960 | run ns p1/p50/p99=160.0/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:18 #41 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=160.0/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:19 #42 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867388 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:20 #43 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868818 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:51:21 #44 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:22 #45 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:23 #46 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:24 #47 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:25 #48 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:26 #49 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:27 #50 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:28 #51 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:29 #52 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:30 #53 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:31 #54 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:32 #55 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:33 #56 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:34 #57 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:35 #58 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:36 #59 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:37 #60 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:38 #61 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:39 #62 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:40 #63 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:41 #64 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:42 #65 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:43 #66 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:44 #67 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:45 #68 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:46 #69 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:47 #70 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:48 #71 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:49 #72 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:50 #73 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:51 #74 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:52 #75 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:53 #76 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:54 #77 INPUT ACTIVITY | edges do not form S/PDIF subframes | edges/s=13776040 | run ns p1/p50/p99=53.3/60.0/66.7 | fs=388633.7
+19:51:55 #78 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:56 #79 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:57 #80 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:58 #81 NO SIGNAL | line constant HIGH | edges/s=0
+19:51:59 #82 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:00 #83 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:01 #84 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:02 #85 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:02 --- monitor start (1700s)
+19:52:02 [port open /dev/cu.usbmodem101]
+19:52:04 #87 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:05 #88 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:06 #89 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:07 #90 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:08 #91 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:09 #92 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:10 #93 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:11 #94 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:12 #95 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868604 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:13 #96 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:14 #97 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:15 #98 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867745 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:16 #99 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868175 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:17 #100 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:18 #101 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867388 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:19 #102 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868461 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:20 #103 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:21 #104 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868747 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:22 #105 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:23 #106 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868532 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:24 #107 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867388 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:25 #108 S/PDIF WITH ERRORS | framing/parity errors present | edges/s=3868604 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% pre_err=1 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:26 #109 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867531 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:27 #110 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868961 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:28 #111 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867459 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:29 #112 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:30 #113 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867388 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:31 #114 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867316 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:32 #115 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867531 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:33 #116 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867459 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:34 #117 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868961 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:35 #118 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:36 #119 S/PDIF WITH ERRORS | framing/parity errors present | edges/s=3867173 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% pre_err=1 | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:37 #120 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868461 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:38 #121 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868961 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:39 #122 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:40 #123 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:41 #124 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867388 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:52:42 #125 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:43 #126 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:44 #127 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:45 #128 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:46 #129 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:47 #130 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:48 #131 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:49 #132 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:50 #133 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:51 #134 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:52 #135 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:53 #136 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:54 #137 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:55 #138 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:56 #139 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:57 #140 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:58 #141 NO SIGNAL | line constant HIGH | edges/s=0
+19:52:59 #142 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:00 #143 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:01 #144 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:02 #145 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:03 #146 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:04 #147 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:05 #148 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:06 #149 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:07 #150 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:08 #151 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:09 #152 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:10 #153 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:11 #154 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:12 #155 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:13 #156 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:14 #157 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:15 #158 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:16 #159 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:17 #160 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:18 #161 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:19 #162 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:20 #163 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:21 #164 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:22 #165 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:23 #166 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:24 #167 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:25 #168 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:26 #169 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:27 #170 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:28 #171 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:29 #172 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:30 #173 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:31 #174 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:32 #175 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:33 #176 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:34 #177 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:35 #178 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:36 #179 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:37 #180 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:38 #181 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:39 #182 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:40 #183 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:41 #184 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:42 #185 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:43 #186 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:44 #187 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:45 #188 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:46 #189 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:47 #190 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:48 #191 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:54 --- monitor start (1700s)
+19:53:54 [port open /dev/cu.usbmodem101]
+19:53:55 #3 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:56 #4 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:57 #5 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:58 #6 NO SIGNAL | line constant HIGH | edges/s=0
+19:53:59 #7 NO SIGNAL | line constant HIGH | edges/s=0
+19:54:00 #8 NO SIGNAL | line constant HIGH | edges/s=0
+19:54:01 #9 NO SIGNAL | line constant HIGH | edges/s=0
+19:54:02 #10 NO SIGNAL | line constant HIGH | edges/s=0
+19:54:03 #11 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868747 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:04 #12 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868818 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:05 #13 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868532 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48002.0 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:06 #14 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:07 #15 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:08 #16 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868604 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:09 #17 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868961 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:10 #18 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867745 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:11 #19 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867960 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:12 #20 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:13 #21 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868818 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:14 #22 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867817 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:15 #23 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868604 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:16 #24 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:17 #25 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867245 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48002.0 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:18 #26 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867459 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:19 #27 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:20 #28 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868818 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:21 #29 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867459 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:22 #30 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867817 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:23 #31 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868747 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:24 #32 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:25 #33 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867531 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:26 #34 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867888 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:27 #35 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868532 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:28 #36 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868747 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:29 #37 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:30 #38 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868747 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:31 #39 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868604 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:32 #40 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867388 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48002.0 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:33 #41 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868032 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:34 #42 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:35 #43 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868961 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48002.0 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:36 #44 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867316 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:37 #45 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:38 #46 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868961 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:39 #47 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3869033 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:40 #48 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867102 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:41 #49 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867316 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:42 #50 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:43 #51 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868890 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:44 #52 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867745 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:45 #53 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868175 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:46 #54 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3864670 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=47971.3 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:47 #55 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3865170 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=47971.3 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:46 #56 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3864741 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=47971.3 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:47 #57 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3864384 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=47971.3 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:48 #58 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:49 #59 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868389 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:50 #60 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867531 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:51 #61 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867245 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:52 #62 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868604 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:53 #63 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:54 #64 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867602 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:55 #65 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868103 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:56 #66 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868961 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:57 #67 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868675 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:58 #68 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867388 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:54:59 #69 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3867459 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=100.0% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:55:00 #70 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK | edges/s=3868604 | run ns p1/p50/p99=153.3/320.0/493.3 | fs=48001.9 | cov=99.9% | peakA=-51.0 dBFS peakB=-51.0 dBFS
+19:55:01 #71 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:02 #72 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:03 #73 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:04 #74 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:05 #75 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:06 #76 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:07 #77 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:08 #78 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:09 #79 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:10 #80 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:11 #81 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:12 #82 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:13 #83 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:14 #84 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:15 #85 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:16 #86 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:17 #87 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:18 #88 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:19 #89 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:20 #90 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:21 #91 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:22 #92 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:23 #93 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:24 #94 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:25 #95 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:26 #96 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:27 #97 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:28 #98 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:29 #99 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:30 #100 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:31 #101 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:32 #102 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:33 #103 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:34 #104 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:35 #105 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:36 #106 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:37 #107 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:38 #108 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:39 #109 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:40 #110 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:41 #111 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:42 #112 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:43 #113 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:44 #114 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:45 #115 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:46 #116 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:47 #117 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:48 #118 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:49 #119 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:50 #120 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:51 #121 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:52 #122 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:53 #123 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:54 #124 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:55 #125 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:56 #126 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:57 #127 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:58 #128 NO SIGNAL | line constant HIGH | edges/s=0
+19:55:59 #129 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:00 #130 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:01 #131 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:02 #132 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:03 #133 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:04 #134 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:05 #135 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:06 #136 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:07 #137 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:08 #138 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:09 #139 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:10 #140 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:11 #141 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:12 #142 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:13 #143 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:14 #144 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:15 #145 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:16 #146 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:17 #147 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:18 #148 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:19 #149 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:20 #150 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:21 #151 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:22 #152 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:23 #153 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:24 #154 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:25 #155 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:26 #156 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:27 #157 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:28 #158 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:29 #159 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:30 #160 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:31 #161 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:32 #162 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:33 #163 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:34 #164 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:35 #165 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:36 #166 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:37 #167 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:38 #168 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:39 #169 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:40 #170 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:41 #171 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:42 #172 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:43 #173 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:44 #174 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:45 #175 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:46 #176 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:47 #177 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:48 #178 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:49 #179 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:50 #180 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:51 #181 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:52 #182 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:53 #183 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:54 #184 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:55 #185 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:56 #186 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:57 #187 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:58 #188 NO SIGNAL | line constant HIGH | edges/s=0
+19:56:59 #189 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:00 #190 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:01 #191 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:02 #192 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:03 #193 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:04 #194 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:05 #195 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:06 #196 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:07 #197 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:08 #198 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:09 #199 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:10 #200 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:11 #201 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:12 #202 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:13 #203 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:14 #204 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:15 #205 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:16 #206 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:17 #207 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:18 #208 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:19 #209 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:20 #210 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:21 #211 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:22 #212 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:23 #213 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:24 #214 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:25 #215 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:26 #216 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:27 #217 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:28 #218 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:29 #219 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:30 #220 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:31 #221 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:32 #222 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:33 #223 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:34 #224 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:35 #225 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:36 #226 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:37 #227 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:38 #228 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:39 #229 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:40 #230 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:41 #231 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:42 #232 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:43 #233 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:44 #234 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:45 #235 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:46 #236 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:47 #237 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:48 #238 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:49 #239 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:50 #240 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:51 #241 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:52 #242 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:53 #243 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:54 #244 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:55 #245 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:56 #246 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:57 #247 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:58 #248 NO SIGNAL | line constant HIGH | edges/s=0
+19:57:59 #249 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:00 #250 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:01 #251 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:02 #252 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:03 #253 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:04 #254 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:05 #255 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:06 #256 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:07 #257 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:08 #258 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:09 #259 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:10 #260 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:11 #261 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:12 #262 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:13 #263 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:14 #264 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:15 #265 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:16 #266 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:17 #267 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:18 #268 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:19 #269 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:20 #270 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:21 #271 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:22 #272 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:23 #273 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:24 #274 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:25 #275 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:26 #276 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:27 #277 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:28 #278 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:29 #279 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:30 #280 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:31 #281 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:32 #282 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:33 #283 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:34 #284 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:35 #285 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:36 #286 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:37 #287 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:38 #288 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:39 #289 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:40 #290 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:41 #291 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:42 #292 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:43 #293 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:44 #294 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:45 #295 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:46 #296 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:47 #297 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:48 #298 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:49 #299 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:50 #300 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:51 #301 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:52 #302 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:53 #303 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:54 #304 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:55 #305 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:56 #306 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:57 #307 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:58 #308 NO SIGNAL | line constant HIGH | edges/s=0
+19:58:59 #309 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:00 #310 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:01 #311 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:02 #312 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:03 #313 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:04 #314 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:05 #315 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:06 #316 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:07 #317 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:08 #318 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:09 #319 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:10 #320 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:11 #321 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:12 #322 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:13 #323 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:14 #324 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:15 #325 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:16 #326 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:17 #327 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:18 #328 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:19 #329 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:20 #330 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:21 #331 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:22 #332 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:23 #333 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:24 #334 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:25 #335 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:26 #336 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:27 #337 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:28 #338 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:29 #339 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:30 #340 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:31 #341 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:32 #342 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:33 #343 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:34 #344 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:35 #345 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:36 #346 NO SIGNAL | line constant HIGH | edges/s=0
+19:59:37 #347 NO SIGNAL | line constant HIGH | edges/s=0

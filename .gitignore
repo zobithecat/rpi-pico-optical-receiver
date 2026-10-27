@@ -1,0 +1,19 @@
+# Pico firmware build tree (regenerate with cmake/ninja, see pico2_torx147l_diagnostic/README.md)
+pico2_torx147l_diagnostic/build/
+*.elf
+
+# large or regenerable binaries
+*.zip
+# 4 MB flash dump of the board's earlier firmware, kept locally only
+pico2_torx147l_diagnostic/backup/
+# round-trip test material and captures: regenerate with tools/make_test_streams.sh
+pico2_torx147l_diagnostic/roundtrip/*.wav
+pico2_torx147l_diagnostic/roundtrip/*.raw
+pico2_torx147l_diagnostic/roundtrip/*.ac3
+pico2_torx147l_diagnostic/roundtrip/*.dts
+
+# Python / OS / tool state
+__pycache__/
+*.pyc
+.DS_Store
+.omc/

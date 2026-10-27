@@ -1,0 +1,48 @@
+; BMC run-length counter for continuous S/PDIF reception.
+;
+; While the line holds its level, a 2-cycle loop decrements X (from 31). On
+; the edge the remaining X is pushed as a 5-bit code and counting restarts for
+; the opposite level, so every run is measured from its own edge and timing
+; error never accumulates. With clkdiv set so one biphase cell = 8 PIO cycles:
+;   iterations i = 31 - code;  1T -> i 2..3, 2T -> 6..7, 3T -> 10..11
+; (jitter-free; derivation in spdif_stream.c). A run longer than 32 iterations (~8T) leaves
+; X = 0xffffffff, pushed as 31, the same code as a glitch shorter than one
+; iteration: both are invalid. Autopush every 30 bits = 6 runs per word,
+; shift right, so the oldest code sits in bits 2..6.
+;
+; JMP_PIN and IN_BASE must both be the input pin.
+
+.program bmc_runlen
+.wrap_target
+hi:
+    set x, 31
+hi_loop:
+    jmp pin, hi_cont
+    jmp hi_edge
+hi_cont:
+    jmp x--, hi_loop
+    wait 0 pin 0            ; overlong high run: wait for the falling edge
+hi_edge:
+    in x, 5
+lo:
+    set x, 31
+lo_loop:
+    jmp pin, lo_edge
+    jmp x--, lo_loop
+    wait 1 pin 0            ; overlong low run: wait for the rising edge
+lo_edge:
+    in x, 5
+.wrap
+
+% c-sdk {
+static inline void bmc_runlen_program_init(PIO pio, uint sm, uint offset, uint pin, float clkdiv) {
+    pio_sm_config c = bmc_runlen_program_get_default_config(offset);
+    sm_config_set_in_pins(&c, pin);
+    sm_config_set_jmp_pin(&c, pin);
+    sm_config_set_in_shift(&c, true, true, 30);
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);
+    sm_config_set_clkdiv(&c, clkdiv);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, false);
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

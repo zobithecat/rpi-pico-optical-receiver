@@ -1,0 +1,5 @@
+# /etc/sudoers.d/spdif-pipeline (mode 0440, root:root)
+# Lets the pi account start/stop/restart the pipeline service without a
+# password, and nothing else. Install via a validated temp copy:
+#   sudo visudo -cf <file> && sudo install -m 0440 -o root -g root <file> /etc/sudoers.d/spdif-pipeline
+pi ALL=(root) NOPASSWD: /usr/bin/systemctl start spdif-pipeline, /usr/bin/systemctl stop spdif-pipeline, /usr/bin/systemctl restart spdif-pipeline

@@ -1,0 +1,336 @@
+--- 2026-10-22 19:19:30 port=/dev/cu.usbmodem101 seconds=5.0
+#171 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=54091 (3868890/s)
+  run ns: min=153.3 p1=160.0 p50=320.0 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48001.9 Hz (std 48000, +41 ppm) | 1T=44.9% 2T=51.4% 3T=3.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=3 M=668 W=670 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=2 bad=0
+  audio: peakA=-51.0 dBFS peakB=-51.0 dBFS nonzeroA=643 nonzeroB=642 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=2 errors=0 activity=169 nosignal=0 overflow=0
+#172 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=54068 (3867245/s)
+  run ns: min=153.3 p1=160.0 p50=320.0 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48002.0 Hz (std 48000, +41 ppm) | 1T=44.8% 2T=51.4% 3T=3.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=4 M=667 W=670 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=3 bad=0
+  audio: peakA=-51.0 dBFS peakB=-51.0 dBFS nonzeroA=643 nonzeroB=642 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=3 errors=0 activity=169 nosignal=0 overflow=0
+#173 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=54091 (3868890/s)
+  run ns: min=153.3 p1=160.0 p50=320.0 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48002.0 Hz (std 48000, +41 ppm) | 1T=44.9% 2T=51.4% 3T=3.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=3 M=668 W=670 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=2 bad=0
+  audio: peakA=-51.0 dBFS peakB=-51.0 dBFS nonzeroA=643 nonzeroB=642 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=4 errors=0 activity=169 nosignal=0 overflow=0
+#174 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=54070 (3867388/s)
+  run ns: min=153.3 p1=160.0 p50=320.0 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48002.0 Hz (std 48000, +41 ppm) | 1T=44.9% 2T=51.4% 3T=3.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1342 B=4 M=667 W=671 coverage=100.0% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=3 bad=0
+  audio: peakA=-51.0 dBFS peakB=-51.0 dBFS nonzeroA=643 nonzeroB=643 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=5 errors=0 activity=169 nosignal=0 overflow=0
+#175 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=54089 (3868747/s)
+  run ns: min=153.3 p1=160.0 p50=320.0 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48002.0 Hz (std 48000, +41 ppm) | 1T=44.9% 2T=51.4% 3T=3.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=4 M=667 W=670 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=3 bad=0
+  audio: peakA=-51.0 dBFS peakB=-51.0 dBFS nonzeroA=643 nonzeroB=643 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=6 errors=0 activity=169 nosignal=0 overflow=0
+--- 2026-10-22 19:19:51 port=/dev/cu.usbmodem101 seconds=3.2
+#192 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=8 errors=0 activity=169 nosignal=15 overflow=0
+#193 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=8 errors=0 activity=169 nosignal=16 overflow=0
+#194 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=8 errors=0 activity=169 nosignal=17 overflow=0
+--- 2026-10-22 19:19:55 port=/dev/cu.usbmodem101 seconds=4.2
+#197 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=42964 (3073025/s)
+  run ns: min=153.3 p1=160.0 p50=326.7 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48002.0 Hz (std 48000, +41 ppm) | 1T=4.7% 2T=90.6% 3T=4.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=4 M=667 W=670 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=3 bad=0
+  audio: peakA=-inf dBFS peakB=-inf dBFS nonzeroA=0 nonzeroB=0 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=10 errors=0 activity=169 nosignal=18 overflow=0
+#198 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=42968 (3073311/s)
+  run ns: min=153.3 p1=160.0 p50=326.7 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48001.9 Hz (std 48000, +40 ppm) | 1T=4.8% 2T=90.6% 3T=4.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=4 M=666 W=671 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=3 bad=0
+  audio: peakA=-inf dBFS peakB=-inf dBFS nonzeroA=0 nonzeroB=0 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=11 errors=0 activity=169 nosignal=18 overflow=0
+#199 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=42967 (3073239/s)
+  run ns: min=153.3 p1=160.0 p50=326.7 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48001.9 Hz (std 48000, +41 ppm) | 1T=4.8% 2T=90.6% 3T=4.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=4 M=666 W=671 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=3 bad=0
+  audio: peakA=-inf dBFS peakB=-inf dBFS nonzeroA=0 nonzeroB=0 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=12 errors=0 activity=169 nosignal=18 overflow=0
+#200 VALID S/PDIF | BMC 1T/2T/3T, B/M/W preambles, parity, 192-frame blocks OK
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=42967 (3073239/s)
+  run ns: min=153.3 p1=160.0 p50=326.7 p99=493.3 max=493.3 long(>=1024 smp)=0
+  bmc: T=162.75 ns (24.41 smp) -> fs=48001.9 Hz (std 48000, +41 ppm) | 1T=4.8% 2T=90.6% 3T=4.7% bad=0.00% marginal(>0.25T)=0.00%
+  frames: subframes=1341 B=4 M=667 W=670 coverage=99.9% | parity_err=0 bit_err=0 pre_err=0 sync_loss=0 seq_err=0 block192 ok=3 bad=0
+  audio: peakA=-inf dBFS peakB=-inf dBFS nonzeroA=0 nonzeroB=0 V=1:0
+  chstat(A): consumer PCM fs_code=48000 bytes0-4=00 00 00 02 00
+  totals: valid=13 errors=0 activity=169 nosignal=18 overflow=0
+--- 2026-10-22 19:20:02 port=/dev/cu.usbmodem101 seconds=3.2
+#203 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=19 overflow=0
+#204 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=20 overflow=0
+#205 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=21 overflow=0
+#206 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=22 overflow=0
+--- 2026-10-22 19:20:13 port=/dev/cu.usbmodem101 seconds=40.0
+#214 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=30 overflow=0
+#215 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=31 overflow=0
+#216 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=32 overflow=0
+#217 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=33 overflow=0
+#218 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=34 overflow=0
+#219 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=35 overflow=0
+#220 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=36 overflow=0
+#221 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=37 overflow=0
+#222 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=38 overflow=0
+#223 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=39 overflow=0
+#224 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=40 overflow=0
+#225 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=41 overflow=0
+#226 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=42 overflow=0
+#227 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=43 overflow=0
+#228 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=44 overflow=0
+#229 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=45 overflow=0
+#230 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=46 overflow=0
+#231 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=47 overflow=0
+#232 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=48 overflow=0
+#233 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=49 overflow=0
+#234 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=50 overflow=0
+#235 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=51 overflow=0
+#236 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=52 overflow=0
+#237 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=53 overflow=0
+#238 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=54 overflow=0
+#239 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=55 overflow=0
+#240 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=56 overflow=0
+#241 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=57 overflow=0
+#242 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=58 overflow=0
+#243 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=59 overflow=0
+#244 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=60 overflow=0
+#245 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=61 overflow=0
+#246 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=62 overflow=0
+#247 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=63 overflow=0
+#248 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=64 overflow=0
+#249 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=65 overflow=0
+#250 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=66 overflow=0
+#251 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=67 overflow=0
+#252 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=68 overflow=0
+#253 NO SIGNAL | line constant HIGH
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=69 overflow=0
+--- 2026-10-22 19:25:28 port=/dev/cu.usbmodem101 seconds=8.0
+run-length histogram (samples: count, ns), runs=0 long=0
+#530 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=346 overflow=0
+#531 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=347 overflow=0
+#532 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=348 overflow=0
+#533 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=349 overflow=0
+#534 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=350 overflow=0
+#535 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=351 overflow=0
+#536 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=352 overflow=0
+#537 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=353 overflow=0
+--- 2026-10-22 19:25:49 port=/dev/cu.usbmodem101 seconds=30.0
+#551 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=367 overflow=0
+#552 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=368 overflow=0
+#553 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=369 overflow=0
+#554 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=370 overflow=0
+#555 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=371 overflow=0
+#556 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=372 overflow=0
+#557 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=373 overflow=0
+#558 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=374 overflow=0
+#559 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=375 overflow=0
+#560 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=376 overflow=0
+#561 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=377 overflow=0
+#562 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=378 overflow=0
+#563 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=379 overflow=0
+#564 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=380 overflow=0
+#565 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=381 overflow=0
+#566 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=382 overflow=0
+#567 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=383 overflow=0
+#568 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=384 overflow=0
+#569 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=385 overflow=0
+#570 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=386 overflow=0
+#571 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=387 overflow=0
+#572 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=388 overflow=0
+#573 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=389 overflow=0
+#574 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=390 overflow=0
+#575 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=391 overflow=0
+#576 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=392 overflow=0
+#577 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=393 overflow=0
+#578 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=394 overflow=0
+#579 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=395 overflow=0
+#580 NO SIGNAL | line constant LOW
+  capture: 2097152 samples @ 150.000 MHz (6.67 ns/sample), window 13.981 ms, overflow=0, edges=0 (0/s)
+  totals: valid=15 errors=0 activity=169 nosignal=396 overflow=0
+--- 2026-10-22 19:34:05 port=/dev/cu.usbmodem101 seconds=6.0

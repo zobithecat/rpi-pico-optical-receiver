@@ -1,0 +1,27 @@
+[Unit]
+Description=Optical S/PDIF (Pico 2) -> AC-3/DTS/PCM decode -> MAYA 6ch pipeline
+After=sound.target
+Wants=sound.target
+# keep restarting if the MAYA or Pico is missing, never give up
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=pi
+Group=audio
+SupplementaryGroups=dialout plugdev
+WorkingDirectory=/home/pi/pi_pipeline
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/pi/pi_pipeline/pipeline.py --device hw:CARD=U5,DEV=0 --format S24_3LE --status-every 30
+Restart=always
+RestartSec=2
+# real-time scheduling for the whole process (all threads); the hard limit also
+# lets pipeline.py call sched_setscheduler itself
+LimitRTPRIO=95
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=40
+LimitMEMLOCK=infinity
+Nice=-10
+
+[Install]
+WantedBy=multi-user.target
