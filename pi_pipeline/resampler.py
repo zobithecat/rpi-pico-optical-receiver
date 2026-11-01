@@ -63,6 +63,17 @@ class VarResampler:
             self.pos -= drop
         return y
 
+    def drain(self, n_out, ratio):
+        """The input stopped: play what is left now, faded out, rather than keep it for
+        whatever arrives next. Returns (channels, n_out); the state is then as after reset()."""
+        y = np.zeros((self.ch, n_out), dtype=np.float32)
+        n = min(n_out, int(self.pending() / ratio))
+        if n > 0:
+            self.push(np.zeros((self.ch, self.half), dtype=np.float32))
+            y[:, :n] = self.produce(n, ratio) * np.linspace(1.0, 0.0, n, endpoint=False, dtype=np.float32)
+        self.reset()
+        return y
+
     def discard(self, n):
         """Drop n input frames from the front (overflow recovery)."""
         n = int(min(n, max(0, self.pending() - 1)))

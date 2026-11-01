@@ -51,6 +51,8 @@ SLOT = {"FL": 0, "FR": 1, "FC": 2, "LFE": 3, "SL": 4, "BL": 4, "SR": 5, "BR": 5}
 
 
 FORMAT_NAME = {"ac3": "Dolby Digital", "dca": "DTS"}
+GAP_S = 0.1              # bursts this far apart are not one stream (AC-3 period 32 ms, DTS at most 43 ms)
+STALE_S = 0.05           # audio waiting to start with no input for this long belongs to a stream that ended
 
 
 def channel_label(names):
@@ -96,6 +98,7 @@ class Decoder:
         self.layout = None
         self.night = lambda: False      # set by main(): AC-3 dynamic range compression on/off
         self.reset_codecs = False       # set when night mode changes; decoders are re-created
+        self.t_burst = 0.0
 
     def reset(self):
         self.parser = Iec61937Parser()
@@ -111,6 +114,10 @@ class Decoder:
             kind = ev[0]
             if kind == "burst":
                 codec, payload = ev[1], ev[2]
+                now = time.monotonic()
+                if now - self.t_burst > GAP_S:         # the overlap still holds the old programme's end
+                    self.ctx.pop(codec, None)
+                self.t_burst = now
                 ctx = self.ctx.get(codec)
                 if ctx is None:
                     ctx = self.ctx[codec] = av.CodecContext.create(codec, "r")
@@ -446,6 +453,7 @@ def main():
     lat_blocks = collections.deque()
     lat_hist = collections.deque(maxlen=400)       # last ~2 s of per-period measurements
     pushed_total = 0
+    t_fed = time.monotonic()
     t_loop = time.monotonic()
     while True:
         now0 = time.monotonic()
@@ -477,6 +485,7 @@ def main():
             pushed_total = 0
             log(f"configured for source {fs_in} Hz (nominal ratio {fs_in / OUT_RATE:.6f})")
         for blk, t_ref in fifo.take_all():
+            t_fed = now0
             rs.push(blk)
             block_max = max(block_max * 0.999, blk.shape[1])
             lat_blocks.append((pushed_total, blk.shape[1], t_ref))
@@ -496,6 +505,11 @@ def main():
                 t_play = time.monotonic()
                 settled = False
             else:
+                # e.g. the last burst of a stream, shorter than the start threshold: left
+                # here it would come out in front of the next sound, seconds later
+                if level > 0 and now0 - t_fed > STALE_S:
+                    rs.reset()
+                    lat_blocks.clear()
                 emit(zeros)
                 continue
         if level > ctl.target + a.max_extra_ms * fs_in / 1000.0:
@@ -508,7 +522,8 @@ def main():
             if reader.streaming:
                 stats["underruns"] += 1
             playing = False
-            emit(zeros)
+            lat_blocks.clear()
+            emit(rs.drain(a.period, ratio))
             continue
         # input index of this period's first output sample -> its block and arrival time
         idx = pushed_total - rs.pending()

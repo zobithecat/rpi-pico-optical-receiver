@@ -50,6 +50,21 @@ if __name__ == "__main__":
     r = VarResampler(6)
     r.push(np.random.randn(6, 48000 * 3).astype(np.float32))
     t0 = time.perf_counter()
+    # end of stream: the tail fades out at once and nothing is left for the next sound
+    d = VarResampler(2)
+    d.push(np.ones((2, 1656), dtype=np.float32))
+    while d.can_produce(240, 1.0):
+        d.produce(240, 1.0)
+    tail = d.drain(240, 1.0)
+    d.push(np.zeros((2, 3000), dtype=np.float32))
+    after = np.concatenate([d.produce(240, 1.0) for _ in range(6)], axis=1)
+    ok = tail.shape == (2, 240) and abs(tail[0, 0]) > 0.5 and abs(tail[0, -1]) < 0.02 and np.abs(after).max() == 0
+    print(f"[{'PASS' if ok else 'FAIL'}] drain: tail faded, nothing left (start {tail[0, 0]:.2f} end {tail[0, -1]:.3f}, "
+          f"after {np.abs(after).max():.4f})")
+    fails += 0 if ok else 1
+    e = VarResampler(1)
+    print(f"[{'PASS' if np.abs(e.drain(240, 1.0)).max() == 0 else 'FAIL'}] drain: empty buffer gives silence")
+
     n = 0
     while r.can_produce(240, 1.0003):
         r.produce(240, 1.0003)
