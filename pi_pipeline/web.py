@@ -9,6 +9,7 @@ Home Assistant's REST integrations).
                          or {"channel": "LFE", "mute": true | false | "toggle"}
   POST /api/night        {"on": true | false}
   POST /api/geq          {"band": 10, "db": 3} or {"gains_db": [20 values]} or {"enabled": false} or {"flat": true}
+  POST /api/upmix        {"enabled": true | false | "toggle"} and/or rear_delay_ms, rear_db, width, focus, bass
   POST /api/config       partial DSP config, e.g. {"channels": {"FC": {"trim_db": 2}}}
   POST /api/test         {"channel": "RL", "seconds": 5}   pink noise for level calibration
 
@@ -55,6 +56,8 @@ border:1px solid var(--line);border-radius:8px;padding:8px}
 .band{flex:0 0 34px;display:flex;flex-direction:column;align-items:center;font-size:11px;font-variant-numeric:tabular-nums}
 .band input{writing-mode:vertical-lr;direction:rtl;width:30px;height:150px;margin:4px 0}
 .band .g{color:var(--fg);height:14px}.band .f{color:var(--mut)}
+.um{display:grid;grid-template-columns:86px 1fr 62px;gap:8px;align-items:center;font-size:14px}
+.um span{text-align:right;font-variant-numeric:tabular-nums}
 .msg{font-size:13px;color:var(--mut);min-height:1.2em;padding:0 4px}
 </style></head><body><main>
 <div class="card"><h2>입력</h2><div class="fmt" id="fmt">–</div><div class="status" id="st">연결 중…</div></div>
@@ -65,6 +68,15 @@ border:1px solid var(--line);border-radius:8px;padding:8px}
  <div class="row" style="margin-top:10px"><button id="night">나이트 모드</button></div>
  <div class="row" style="margin-top:10px"><span style="flex:0 0 auto;color:var(--mut);font-size:14px">출력</span>
   <button id="m51">5.1채널</button><button id="m20">2채널 (다운믹스)</button></div>
+</div>
+<div class="card"><h2>Up-MixWow</h2>
+ <div class="row"><button id="umon">Up-MixWow 꺼짐</button></div>
+ <div class="msg" id="umst" style="padding:8px 2px 0"></div>
+ <div class="um"><label for="um-rear_delay_ms">리어 지연</label><input type="range" id="um-rear_delay_ms" data-u="rear_delay_ms" data-s=" ms" min="0" max="50" step="1"><span id="uv-rear_delay_ms"></span></div>
+ <div class="um"><label for="um-rear_db">리어 레벨</label><input type="range" id="um-rear_db" data-u="rear_db" data-s=" dB" min="-30" max="6" step="0.5"><span id="uv-rear_db"></span></div>
+ <div class="um"><label for="um-width">넓이</label><input type="range" id="um-width" data-u="width" data-s=" %" min="0" max="100" step="5"><span id="uv-width"></span></div>
+ <div class="um"><label for="um-focus">센터 포커스</label><input type="range" id="um-focus" data-u="focus" data-s=" %" min="0" max="100" step="5"><span id="uv-focus"></span></div>
+ <div class="um"><label for="um-bass">베이스</label><input type="range" id="um-bass" data-u="bass" data-s=" %" min="0" max="100" step="5"><span id="uv-bass"></span></div>
 </div>
 <div class="card"><h2>채널 레벨</h2><div id="chs"></div></div>
 <div class="card"><h2>그래픽 EQ (20밴드, 전체 채널)</h2>
@@ -122,6 +134,11 @@ function render(s){
  cfg.geq.gains_db.forEach((g,i)=>{const sl=document.querySelector(`[data-b="${i}"]`);if(!busy.has(sl))sl.value=g;
   $("gv"+i).textContent=(g>0?"+":"")+(+g).toFixed(1).replace(".0","")});
  $("geqon").textContent=cfg.geq.enabled?"EQ 켜짐":"EQ 꺼짐";$("geqon").className=cfg.geq.enabled?"pri":"";
+ const um=cfg.upmix;$("umon").textContent="Up-MixWow "+(um.enabled?"켜짐":"꺼짐");$("umon").className=um.enabled?"pri":"";
+ if(d.upmix_state)$("umst").textContent=cfg.output_mode!=="5.1"?"5.1채널 출력에서만 동작합니다":
+  {off:"",on:"스테레오 소스에 적용 중",bypass:"5.1 소스 감지: 원본 그대로 재생 중"}[d.upmix_state];
+ document.querySelectorAll("[data-u]").forEach(el=>{const k=el.dataset.u;if(!busy.has(el))el.value=um[k];
+  $("uv-"+k).textContent=(+um[k]).toFixed(k==="rear_db"?1:0)+el.dataset.s});
  if(!$("js").value)$("js").value=JSON.stringify(cfg,null,2);
 }
 async function poll(){try{render(await api("/api/status"));if($("msg").textContent.startsWith("연결"))msg("")}catch(e){msg("연결 끊김: "+e.message)}}
@@ -143,6 +160,11 @@ $("chs").addEventListener("click",e=>{const b=e.target;if(b.dataset.d)act("/api/
 $("spk").addEventListener("click",async e=>{const c=e.target.dataset.t;if(c){await api("/api/test",{channel:c,seconds:5});msg(`${NAME[c]} 테스트 노이즈 5초`)}});
 $("savespk").onclick=async()=>{const ch={};document.querySelectorAll("#spk input").forEach(i=>{ch[i.dataset.c]={delay_ms:+i.value}});
  await act("/api/config",{channels:ch,bass_management:{crossover_hz:+$("xo").value}});msg("저장했습니다")};
+$("umon").onclick=()=>act("/api/upmix",{enabled:"toggle"});
+const ut={};
+document.querySelectorAll("[data-u]").forEach(el=>{el.oninput=()=>{const k=el.dataset.u;
+ $("uv-"+k).textContent=(+el.value).toFixed(k==="rear_db"?1:0)+el.dataset.s;
+ clearTimeout(ut[k]);ut[k]=setTimeout(()=>api("/api/upmix",{[k]:+el.value}),120)}});
 const gt={};
 $("geq").addEventListener("input",e=>{const b=e.target.dataset.b;if(b===undefined)return;const v=+e.target.value;
  $("gv"+b).textContent=(v>0?"+":"")+v.toFixed(1).replace(".0","");clearTimeout(gt[b]);gt[b]=setTimeout(()=>api("/api/geq",{band:+b,db:v}),120)});
@@ -217,6 +239,11 @@ def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None):
                         geq["enabled"] = bool(body["enabled"])
                     geq["gains_db"] = gains
                     out = dsp.update({"geq": geq})
+                elif self.path == "/api/upmix":
+                    um = {k: v for k, v in body.items() if k in cfg["upmix"]}
+                    if um.get("enabled") == "toggle":
+                        um["enabled"] = not cfg["upmix"]["enabled"]
+                    out = dsp.update({"upmix": um})
                 elif self.path == "/api/night":
                     out = dsp.update({"night_mode": bool(body.get("on"))})
                     if on_night:

@@ -26,6 +26,13 @@ Pico 2 (USB CDC, 프레임당 uint32 = 16비트 워드 A | B<<16)
 
 리샘플러 뒤, 48 kHz float에서 다음 순서로 처리합니다. 출력 순서는 MAYA의 FL FR FC LFE(=서브) RL RR입니다.
 
+- **Up-MixWow (선택, 5.1 모드):** 스테레오 소스를 다섯 스피커로 펼칩니다. 기본은 꺼짐이고, 웹 화면의 Up-MixWow 카드에서 켭니다. SRS WOW와 비슷한 느낌을 낸 자체 구현입니다.
+   - **넓이(`width`):** 사이드 성분을 키우고 고역을 강조해 앞쪽 스테레오를 넓힙니다.
+   - **센터 포커스(`focus`):** 180 Hz–7 kHz 미드 성분을 L/R 상관도만큼 FC로 옮기고 FL/FR에서는 그만큼 뺍니다. 한쪽으로 몰린 소리는 센터로 가지 않습니다.
+   - **베이스(`bass`):** 40–110 Hz의 배음을 만들어 작은 스피커에서도 저음이 느껴지게 합니다. 입력 크기와 무관하게 비율이 일정합니다.
+   - **리어(`rear_delay_ms`, `rear_db`):** 사이드 성분(150 Hz–8 kHz)에 미드를 조금 섞어 RL/RR로 보냅니다. 지연은 0..50 ms이고, RR은 2.3 ms 더 늦고 극성이 반대라 소리가 퍼집니다.
+   - **자동 비켜남:** FC, RL, RR 중 하나라도 −70 dBFS를 넘으면 진짜 5.1 소스로 보고 0.2초에 걸쳐 원본으로 돌아갑니다. 세 채널이 5초 동안 조용해야 다시 적용합니다.
+   - **적용 위치:** 베이스 매니지먼트 앞이라 크로스오버, 레벨, EQ, 리미터가 그대로 적용됩니다. 켜고 끄거나 슬라이더를 움직여도 다른 필터는 초기화되지 않습니다.
 0. **출력 모드:** `output_mode`로 고릅니다. 웹 화면 볼륨 카드의 "5.1채널 / 2채널 (다운믹스)" 버튼과 같습니다.
    - `"5.1"`: 6채널 출력과 아래 베이스 매니지먼트를 씁니다.
    - `"stereo"`: FL/FR에 연결한 2채널 앰프용입니다.
@@ -67,6 +74,7 @@ Pico 2 (USB CDC, 프레임당 uint32 = 16비트 워드 A | B<<16)
 | `POST /api/volume` | `{"db": -20}` 또는 `{"delta": 1}` |
 | `POST /api/mute` | `{"mute": true / false / "toggle"}` |
 | `POST /api/night` | `{"on": true}` |
+| `POST /api/upmix` | `{"enabled": true / false / "toggle"}`, `rear_delay_ms`, `rear_db`, `width`, `focus`, `bass` 중 일부 |
 | `POST /api/config` | 설정 일부, 예: `{"channels": {"FC": {"trim_db": 2, "peq": [...]}}}` |
 | `POST /api/test` | `{"channel": "RL", "seconds": 5}` |
 

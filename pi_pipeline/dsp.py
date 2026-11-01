@@ -1,6 +1,8 @@
 """6-channel output DSP for the S/PDIF pipeline (48 kHz, float32, blocks of any size).
 
 Chain, in order:
+  -. Up-MixWow (optional, 5.1 mode): stereo programme -> FL FR FC RL RR, see UpMixWow;
+     stands aside by itself while the source has real centre or surround content
   0. stereo output mode only: Lo = FL + c*FC + s*RL + l*LFE, Ro = FR + c*FC + s*RR + l*LFE
      (c, s, l default -3 dB), full range; bass management is skipped and FC/LFE/RL/RR
      outputs are silent. There is no automatic normalisation: the master volume
@@ -57,6 +59,8 @@ DEFAULT_CONFIG = {
     "channels": {c: {"trim_db": 0.0, "mute": False, "delay_ms": 0.0, "peq": []} for c in CH},
     # master 20-band graphic EQ on all outputs (after the per-channel PEQ)
     "geq": {"enabled": True, "gains_db": [0.0] * 20},
+    # stereo upmix; width, focus and bass are 0..100 %
+    "upmix": {"enabled": False, "rear_delay_ms": 18.0, "rear_db": -3.0, "width": 50.0, "focus": 50.0, "bass": 40.0},
     "limiter": {"threshold_db": -1.0, "release_ms": 150.0},
 }
 
@@ -117,6 +121,117 @@ class Sos:
         return y
 
 
+class UpMixWow:
+    """Stereo -> 5 speakers with a WOW-like character. L/R become mid and side, then
+      width  more side, with the highs lifted, on FL/FR
+      focus  the mid band goes to FC as far as L and R correlate (hard-panned sounds
+             stay in front), and leaves FL/FR by the same amount
+      bass   harmonics of the 40-110 Hz band, so small speakers suggest bass that they
+             cannot move; level independent thanks to a short-term envelope
+      rear   band-limited side (plus a little mid) to RL/RR, opposite polarity and
+             slightly different delays so it stays diffuse
+    The result replaces x before bass management, so all the later stages apply.
+    Parameters change live without touching the filters of the main chain."""
+
+    MULTI_THR = 10 ** (-70 / 20)      # above this on FC/RL/RR the source is not plain stereo
+    MULTI_HOLD_S = 5.0                # that long quiet before it counts as stereo again
+    FADE_S = 0.2
+    MAX_DELAY_MS = 53.0               # rear_delay_ms limit + RR_OFFSET_MS
+    RR_OFFSET_MS = 2.3
+
+    def __init__(self, fs):
+        self.fs = fs
+        self.quiet = int(self.MULTI_HOLD_S * fs)
+        self.multi = False
+        self.mix = 0.0
+        self.max_d = int(self.MAX_DELAY_MS * fs / 1000)
+        self._clear()
+
+    def _clear(self):
+        fs = self.fs
+        self.side_hf = Sos([biquad("highpass", 1500, fs)])
+        self.mid_band = Sos([biquad("highpass", 180, fs), biquad("lowpass", 7000, fs)])
+        self.bass_in = Sos([biquad("highpass", 40, fs), biquad("lowpass", 110, fs)])
+        self.bass_out = Sos([biquad("highpass", 90, fs), biquad("lowpass", 300, fs)])
+        self.rear_s = Sos([biquad("highpass", 150, fs), biquad("lowpass", 8000, fs)])
+        self.rear_m = Sos([biquad("highpass", 150, fs), biquad("lowpass", 8000, fs)])
+        self.hist = np.zeros((2, self.max_d))
+        self.delay = None
+        self.p = None
+        self.corr = np.zeros(3)         # short-term LL, RR, LR
+        self.gc = 0.0
+        self.env = 0.0
+
+    def state(self, enabled):
+        if not enabled:
+            return "off"
+        return "bypass" if self.multi else "on"
+
+    def _smooth(self, new, n):
+        if self.p is None:
+            self.p = np.array(new)
+        self.p += (np.array(new) - self.p) * min(1.0, n / (0.05 * self.fs))
+        return self.p
+
+    def _rear_delay(self, a, ms):
+        """a: (2, n). Crossfades within the block when the delay is changed."""
+        n = a.shape[1]
+        d = [int(ms * self.fs / 1000), int((ms + self.RR_OFFSET_MS) * self.fs / 1000)]
+        buf = np.concatenate([self.hist, a], axis=1)
+        self.hist = buf[:, -self.max_d:]
+        read = lambda ds: np.stack([buf[i, self.max_d - ds[i]:self.max_d - ds[i] + n] for i in (0, 1)])
+        y = read(d)
+        if self.delay is not None and self.delay != d:
+            y += (read(self.delay) - y) * np.linspace(1.0, 0.0, n, endpoint=False)
+        self.delay = d
+        return y
+
+    def process(self, x, p, active):
+        """x: (6, n) float64. Returns x itself whenever the upmix is fully out of the path."""
+        n = x.shape[1]
+        loud = np.max(np.abs(x[[2, 4, 5]])) > self.MULTI_THR
+        self.quiet = 0 if loud else min(self.quiet + n, int(self.MULTI_HOLD_S * self.fs))
+        self.multi = self.quiet < int(self.MULTI_HOLD_S * self.fs)
+        want = 1.0 if active and not self.multi else 0.0
+        if want == 0.0 and self.mix == 0.0:
+            if self.p is not None:
+                self._clear()
+            return x
+        step = n / (self.FADE_S * self.fs)
+        m1 = self.mix + max(-step, min(step, want - self.mix))
+        fade = np.linspace(self.mix, m1, n, endpoint=False)
+        self.mix = m1
+
+        width, focus, bass, rear = self._smooth(
+            [p["width"] / 100, p["focus"] / 100, p["bass"] / 100, 10 ** (p["rear_db"] / 20)], n)
+        slow = min(1.0, n / (0.15 * self.fs))
+        L, R = x[0], x[1]
+        mid, side = 0.5 * (L + R), 0.5 * (L - R)
+
+        self.corr += (np.array([np.mean(L * L), np.mean(R * R), np.mean(L * R)]) - self.corr) * slow
+        rho = max(0.0, self.corr[2] / max(math.sqrt(self.corr[0] * self.corr[1]), 1e-12))
+        gc = 0.707 * focus * min(1.0, rho)
+        center = self.mid_band(mid) * np.linspace(self.gc, gc, n, endpoint=False)
+        self.gc = gc
+
+        low = self.bass_in(mid)
+        env = self.env + (math.sqrt(np.mean(low * low)) - self.env) * slow
+        envs = np.linspace(self.env, env, n, endpoint=False)
+        self.env = env
+        u = np.clip(low / (1.414 * envs + 1e-9), -1.0, 1.0)
+        harm = self.bass_out(envs * (0.6 * (2 * u * u - 1) + 0.4 * (4 * u * u * u - 3 * u))) * bass
+
+        wide = side * (1 + 0.6 * width) + self.side_hf(side) * width
+        front = mid - 0.5 * center + harm
+        ra, rm = self.rear_s(side), 0.25 * self.rear_m(mid)
+        rl, rr = self._rear_delay(np.stack([ra + rm, rm - ra]), p["rear_delay_ms"]) * rear
+
+        y = x.copy()
+        for c, wet in ((0, front + wide), (1, front - wide), (2, center), (4, rl), (5, rr)):
+            y[c] = x[c] + (wet - x[c]) * fade
+        return y
+
+
 # --------------------------------------------------------------------------
 
 def validate(cfg):
@@ -137,6 +252,16 @@ def validate(cfg):
         raise ValueError(f"geq.gains_db must be {len(GEQ_FREQS)} values within -12..12 dB")
     out["geq"]["gains_db"] = [float(v) for v in g]
     out["geq"]["enabled"] = bool(out["geq"]["enabled"])
+    out["upmix"].update(cfg.get("upmix", {}))
+    um = out["upmix"]
+    um["enabled"] = bool(um["enabled"])
+    if not 0 <= float(um["rear_delay_ms"]) <= 50:
+        raise ValueError("upmix.rear_delay_ms must be within 0..50")
+    if not -30 <= float(um["rear_db"]) <= 6:
+        raise ValueError("upmix.rear_db must be within -30..6")
+    for k in ("width", "focus", "bass"):
+        if not 0 <= float(um[k]) <= 100:
+            raise ValueError(f"upmix.{k} must be within 0..100")
     out["bass_management"].update(cfg.get("bass_management", {}))
     out["limiter"].update(cfg.get("limiter", {}))
     for c, v in cfg.get("channels", {}).items():
@@ -174,6 +299,7 @@ class Dsp:
         self.fs = fs
         self.path = config_path
         self.lock = threading.Lock()
+        self.up = UpMixWow(fs)
         self.mtime = None
         self.cfg = None
         self.gain = 0.0                  # current (ramped) master gain, linear
@@ -313,6 +439,9 @@ class Dsp:
         else:
             st_bm = True
 
+        if st_bm:                                         # (False = test noise: the upmix stays out of it)
+            x = self.up.process(x, cfg["upmix"], cfg["upmix"]["enabled"] and cfg["output_mode"] == "5.1")
+
         if cfg["output_mode"] == "stereo" and st_bm:      # (st_bm False = test noise: leave it on its channel)
             dm = cfg["downmix"]
             c, s, l = (10 ** (dm[k] / 20) for k in ("center_db", "surround_db", "lfe_db"))
@@ -375,4 +504,5 @@ class Dsp:
             cfg = copy.deepcopy(self.cfg)
         return {"config": cfg, "limiter_blocks": self.limiting,
                 "test_channel": CH[self.test_ch] if self.test_ch is not None else None,
+                "upmix_state": self.up.state(cfg["upmix"]["enabled"] and cfg["output_mode"] == "5.1"),
                 "config_error": getattr(self, "error", None)}

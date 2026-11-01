@@ -246,7 +246,76 @@ try:
 except ValueError:
     check("rejects 19-band GEQ", True)
 
-# 11. speed
+# 11. Up-MixWow
+def tone(f, n, a=0.3):
+    return a * np.sin(2 * np.pi * f * np.arange(n) / FS)
+
+
+def rms(y):
+    return 20 * np.log10(np.sqrt(np.mean(y * y)) + 1e-12)
+
+
+N = FS * 2
+UP = {"enabled": True}
+flat = {"bass_management": {"enabled": False}, "volume_db": 0, "upmix": {"enabled": True}}
+dsp, _ = make({"bass_management": {"enabled": False}, "volume_db": 0})
+x = np.zeros((6, N), np.float32)
+x[0], x[1] = tone(1000, N), tone(1000, N)
+off = run(dsp, x)
+check("upmix off: FC/RL/RR silent", max(np.abs(off[c]).max() for c in (2, 4, 5)) == 0)
+check("upmix off by default", dsp.status()["upmix_state"] == "off")
+
+dsp, _ = make(flat)
+y = run(dsp, x)[:, FS:]
+check("upmix: mono-ish music reaches centre", rms(y[2]) > rms(y[0]) - 9, f"(FC {rms(y[2]):.1f} FL {rms(y[0]):.1f} dB)")
+check("upmix: rears get ambience", rms(y[4]) > -60, f"(RL {rms(y[4]):.1f} dB)")
+check("upmix active state", dsp.status()["upmix_state"] == "on")
+
+dsp, _ = make(flat)
+x2 = np.zeros((6, N), np.float32)
+x2[0] = tone(1000, N)                               # hard left
+y = run(dsp, x2)[:, FS:]
+check("upmix: hard-panned stays out of centre", rms(y[2]) < rms(y[0]) - 12, f"(FC {rms(y[2]):.1f} FL {rms(y[0]):.1f} dB)")
+check("upmix: side signal is opposite in the rears", np.corrcoef(y[4, :-200], y[5, 110:-90])[0, 1] < -0.5)
+
+for ms in (5, 30):
+    dsp, _ = make({**flat, "upmix": {"enabled": True, "rear_delay_ms": ms, "focus": 0, "bass": 0, "width": 0}})
+    burst = np.zeros((6, N), np.float32)
+    burst[0, FS:FS + 240], burst[1, FS:FS + 240] = tone(2000, 240), -tone(2000, 240)
+    y = run(dsp, burst)
+    lag = int(np.argmax(np.abs(y[4]) > 0.02)) - int(np.argmax(np.abs(y[0]) > 0.02))
+    check(f"upmix: rear delay {ms} ms", abs(lag / 48 - ms) < 1.5, f"(measured {lag / 48:.1f} ms)")
+
+dsp, _ = make(flat)
+x3 = x.copy()
+x3[2] = tone(300, N)                                # a real 5.1 source: dialogue on FC
+y = run(dsp, x3)[:, FS:]
+check("upmix: real 5.1 source passes untouched", np.allclose(y[:3], x3[:3, FS:], atol=1e-4) and np.abs(y[4]).max() == 0)
+check("upmix bypass state", dsp.status()["upmix_state"] == "bypass")
+
+dsp, _ = make({**flat, "output_mode": "stereo"})
+y = run(dsp, x)
+check("upmix: inactive in stereo output", np.abs(y[2:]).max() == 0 and dsp.status()["upmix_state"] == "off")
+
+dsp, _ = make(flat)
+music = np.random.default_rng(1).standard_normal((6, N)).astype(np.float32) * 0.05
+music[2:] = 0
+outs = []
+dsp.process(np.zeros((6, FS // 5), np.float32))
+for k, i in enumerate(range(0, N, 240)):
+    if k % 40 == 20:
+        dsp.update({"upmix": {"enabled": k % 80 != 20,
+                              "rear_delay_ms": 5 + (k % 25), "width": k % 100}})
+    outs.append(dsp.process(music[:, i:i + 240]))
+y = np.concatenate(outs, axis=1).astype(np.float64)
+check("upmix: toggling and sliders stay finite and clean", np.isfinite(y).all() and np.abs(np.diff(y[0])).max() < 0.5)
+try:
+    dsp.update({"upmix": {"rear_delay_ms": 60}})
+    check("rejects 60 ms rear delay", False)
+except ValueError:
+    check("rejects 60 ms rear delay", True)
+
+# 12. speed
 dsp, _ = make()
 dsp.update({"channels": {c: {"peq": [{"type": "peak", "freq": 100 * (k + 1), "q": 2, "gain_db": -3} for k in range(5)]}
                          for c in D.CH}})
@@ -256,6 +325,14 @@ for _ in range(2000):
     dsp.process(x)
 dt = time.perf_counter() - t0
 check("speed: full chain + 5 PEQ/ch", True, f"({2000 * 240 / FS / dt:.0f}x real time)")
+dsp.update({"upmix": UP})
+x[2:] = 0
+dsp.process(x)
+t0 = time.perf_counter()
+for _ in range(2000):
+    dsp.process(x)
+dt = time.perf_counter() - t0
+check("speed: with Up-MixWow", dsp.status()["upmix_state"] == "on", f"({2000 * 240 / FS / dt:.0f}x real time)")
 
 print("ALL PASS" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)
