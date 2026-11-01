@@ -134,7 +134,7 @@ python3 ~/pi_pipeline/pipeline.py --device hw:CARD=U5,DEV=0      # MAYA 6채널 
 | `--period` / `--periods` | 240 / 6 | ALSA 주기 크기와 주기 수 |
 | `--dsp-config` | `~/.config/spdif-pipeline/dsp.json` | DSP 설정 파일 |
 | `--http` | `0.0.0.0:8080` | 제어 페이지/API 주소 (`off`로 끔) |
-| `--analog-db` | `-6` | 장치를 열 때마다 MAYA 아날로그 볼륨을 이 값으로 설정 |
+| `--analog-db` | `-3` | 장치를 열 때마다 MAYA 아날로그 볼륨을 이 값으로 설정 |
 | `--mute-out` / `--tap-post` / `--open-timeout` | | 시험용: 출력 채널 뮤트, DSP 뒤 신호 탭 저장, 장치 열기 포기 시간 |
 | `--sim-drift-ppm` | | 인공 소스 드리프트 주입 (시험용) |
 | `--tap` | | 출력을 float32 파일로도 기록 |
