@@ -13,7 +13,7 @@ Chain, in order:
      (+10 dB in-band, LR4 low-pass at lfe_lowpass_hz). The LR4 high/low pair sums to
      an all-pass, so mains + sub stay flat through the crossover. Because the
      low-pass is linear and shared, it is applied once to the sum of the mains.
-  2. per output channel: level (trim dB) and mute, delay (ms, integer samples), PEQ (RBJ biquads)
+  2. per output channel: level (trim dB), polarity and mute, delay (ms, integer samples), PEQ (RBJ biquads)
   3. master volume (dB) and mute
 Level, mute and master volume are ramped (~50 ms full scale) and changing them
 does not rebuild the filters; only crossover / LFE / delay / PEQ / limiter
@@ -56,7 +56,7 @@ DEFAULT_CONFIG = {
         "lfe_gain_db": 10.0,
         "lfe_lowpass_hz": 120.0,
     },
-    "channels": {c: {"trim_db": 0.0, "mute": False, "delay_ms": 0.0, "peq": []} for c in CH},
+    "channels": {c: {"trim_db": 0.0, "mute": False, "invert": False, "delay_ms": 0.0, "peq": []} for c in CH},
     # master 20-band graphic EQ on all outputs (after the per-channel PEQ)
     "geq": {"enabled": True, "gains_db": [0.0] * 20},
     # stereo upmix; width, focus and bass are 0..100 %
@@ -278,6 +278,7 @@ def validate(cfg):
             raise ValueError(f"bass_management.small: bad channel {c}")
     for c, v in out["channels"].items():
         v["mute"] = bool(v.get("mute", False))
+        v["invert"] = bool(v.get("invert", False))
         if not 0 <= float(v["delay_ms"]) <= 50:
             raise ValueError(f"{c}.delay_ms must be within 0..50")
         if not -30 <= float(v["trim_db"]) <= 12:
@@ -300,6 +301,7 @@ class Dsp:
         self.path = config_path
         self.lock = threading.Lock()
         self.up = UpMixWow(fs)
+        self.seq = None                 # [slots, length, position] of a measurement sequence
         self.mtime = None
         self.cfg = None
         self.gain = 0.0                  # current (ramped) master gain, linear
@@ -414,6 +416,21 @@ class Dsp:
         self.test_ch = CH.index(channel)
         self.test_until = (now or time.monotonic()) + seconds
 
+    def start_sequence(self, slots, length):
+        """Plays [(start frame, channel index, samples), ...] instead of the programme,
+        frame-exact, through trim/delay/PEQ/volume like the test noise."""
+        self.seq = [slots, length, 0]
+
+    def _sequence(self, n):
+        slots, length, pos = self.seq
+        x = np.zeros((len(CH), n))
+        for start, c, s in slots:
+            a, b = max(start, pos), min(start + len(s), pos + n)
+            if a < b:
+                x[c, a - pos:b - pos] = s[a - start:b - start]
+        self.seq = None if pos + n >= length else [slots, length, pos + n]
+        return x
+
     def _pink_noise(self, n):
         """Pink noise at about -20 dBFS RMS (before volume)."""
         y, self._pink_zi = lfilter(PINK_B, PINK_A, self._rng.standard_normal(n), zi=self._pink_zi)
@@ -428,7 +445,10 @@ class Dsp:
         n = x.shape[1]
         x = x.astype(np.float64)
 
-        if self.test_ch is not None:
+        if self.seq is not None:
+            x = self._sequence(n)
+            st_bm = False
+        elif self.test_ch is not None:
             if (now or time.monotonic()) < self.test_until:
                 x = np.zeros_like(x)
                 x[self.test_ch] = self._pink_noise(n)
@@ -459,7 +479,8 @@ class Dsp:
             y[SUB] = st["bass_lp"](mains_sum) + st["lfe_lp"](x[SUB] * st["lfe_gain"])
 
         # per-channel level + mute, ramped like the master volume
-        want = np.array([0.0 if cfg["channels"][c].get("mute") else 10 ** (cfg["channels"][c]["trim_db"] / 20)
+        want = np.array([0.0 if cfg["channels"][c].get("mute") else
+                         (-1 if cfg["channels"][c].get("invert") else 1) * 10 ** (cfg["channels"][c]["trim_db"] / 20)
                          for c in CH])
         step = n / (0.05 * self.fs)
         g1 = self.ch_gain + np.clip(want - self.ch_gain, -step, step)

@@ -12,13 +12,35 @@ Home Assistant's REST integrations).
   POST /api/upmix        {"enabled": true | false | "toggle"} and/or rear_delay_ms, rear_db, width, focus, bass
   POST /api/config       partial DSP config, e.g. {"channels": {"FC": {"trim_db": 2}}}
   POST /api/test         {"channel": "RL", "seconds": 5}   pink noise for level calibration
+  GET  /room             room correction page (browsers allow the microphone over https only)
+  POST /api/room/preview {"meas": {"FL": [20 band dB], ...}, "floor": [20 band dB]}
+  POST /api/room/seq     plays the alignment sequence; {"seconds": length}
+  POST /api/room/align?rate=48000   raw float32 mono recording of the sequence -> {"align": ...}
+  POST /api/room/apply   any of {"gains_db": [20 values], "trims": {"FL": 0, ...}, "delays": {...}, "inverts": {"RR": true, ...}}
+  POST /api/room/undo    back to the values before the last apply
+  POST /api/room/rec?channel=FL&at=seat&rate=48000   raw float32 mono recording, kept on the Pi
+  GET  /api/room/recs    list of those recordings with their levels
+  GET  /room/report      report page; GET /api/room/report is its data
+  POST /api/room/rec/apply  {"keys": ["FL@seat", ...]}   per-channel PEQ fitted to those recordings
 
+The same page and API are also served over https with a self-signed certificate.
 No authentication: bind it to a trusted network only.
 """
 
 import json
+import os
+import ssl
+import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+import numpy as np
+
+import room
+import room_report
+
+HTTPS_PORT = 8443
 
 PAGE = r"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
@@ -89,6 +111,7 @@ border:1px solid var(--line);border-radius:8px;padding:8px}
  <table><thead><tr><th>채널</th><th>딜레이 ms</th><th>테스트 노이즈</th></tr></thead><tbody id="spk"></tbody></table>
  <div class="row" style="margin-top:10px"><button class="pri" id="savespk">저장</button></div>
 </div>
+<div class="card"><h2>룸 코렉션</h2><a id="roomlink" style="color:var(--acc)">폰 마이크로 측정하기</a></div>
 <div class="card"><h2>고급 설정 (JSON: PEQ 등)</h2>
  <textarea id="js" spellcheck="false"></textarea>
  <div class="row"><button id="loadjs">현재 값 불러오기</button><button id="savejs">JSON 저장</button></div>
@@ -160,6 +183,7 @@ $("chs").addEventListener("click",e=>{const b=e.target;if(b.dataset.d)act("/api/
 $("spk").addEventListener("click",async e=>{const c=e.target.dataset.t;if(c){await api("/api/test",{channel:c,seconds:5});msg(`${NAME[c]} 테스트 노이즈 5초`)}});
 $("savespk").onclick=async()=>{const ch={};document.querySelectorAll("#spk input").forEach(i=>{ch[i.dataset.c]={delay_ms:+i.value}});
  await act("/api/config",{channels:ch,bass_management:{crossover_hz:+$("xo").value}});msg("저장했습니다")};
+$("roomlink").href="https://"+location.hostname+":"+HTTPS_PORT+"/room";
 $("umon").onclick=()=>act("/api/upmix",{enabled:"toggle"});
 const ut={};
 document.querySelectorAll("[data-u]").forEach(el=>{el.oninput=()=>{const k=el.dataset.u;
@@ -178,8 +202,28 @@ poll();setInterval(poll,2000);
 """
 
 
-def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None):
-    """Run the control server in a daemon thread. `stats` is the pipeline's live dict."""
+class TlsServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        pass                                 # the certificate warning shows up as failed handshakes
+
+
+def tls_context(directory):
+    """Self-signed certificate, made on first use."""
+    crt, key = os.path.join(directory, "https.crt"), os.path.join(directory, "https.key")
+    if not (os.path.exists(crt) and os.path.exists(key)):
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+                        "-nodes", "-days", "3650", "-subj", "/CN=spdif-dsp", "-keyout", key, "-out", crt],
+                       check=True, capture_output=True, timeout=30)
+        os.chmod(key, 0o600)
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(crt, key)
+    return ctx
+
+
+def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None, https_port=HTTPS_PORT):
+    """Run the control server in daemon threads. `stats` is the pipeline's live dict."""
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -196,7 +240,15 @@ def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None):
 
         def do_GET(self):
             if self.path in ("/", "/index.html"):
-                return self._send(200, PAGE, "text/html")
+                return self._send(200, PAGE.replace("HTTPS_PORT", str(https_port)), "text/html")
+            if self.path == "/room":
+                return self._send(200, room.PAGE, "text/html")
+            if self.path == "/room/report":
+                return self._send(200, room_report.PAGE, "text/html")
+            if self.path == "/api/room/report":
+                return self._send(200, room_report.report(dsp))
+            if self.path == "/api/room/recs":
+                return self._send(200, {"ok": True, "recs": room.recs(dsp)})
             if self.path == "/api/status":
                 keys = ("link", "mode", "codec", "format", "latency_ms", "latency_out_ms", "fs_in", "in_rate", "level_ms", "corr_ppm", "underruns",
                         "overflows", "recenters", "decode_err", "xruns", "bursts")
@@ -206,8 +258,33 @@ def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None):
         def do_POST(self):
             try:
                 n = int(self.headers.get("Content-Length") or 0)
-                body = json.loads(self.rfile.read(n) or b"{}")
                 cfg = dsp.cfg
+                if self.path.startswith("/api/room/rec?"):
+                    if n > 64_000_000:
+                        raise ValueError("recording too long")
+                    q = parse_qs(urlsplit(self.path).query)
+                    rec = np.frombuffer(self.rfile.read(n), dtype="<f4")
+                    index = room.save_rec(dsp, q["channel"][0], q["at"][0], float(q["rate"][0]), rec)
+                    print(f"room rec: {q['channel'][0]} at {q['at'][0]}", flush=True)
+                    return self._send(200, {"ok": True, "recs": index})
+                if self.path.startswith("/api/room/align?rate="):
+                    if n > 64_000_000:
+                        raise ValueError("recording too long")
+                    rate = float(self.path.split("=", 1)[1])
+                    if not 8000 <= rate <= 192000:
+                        raise ValueError("bad rate")
+                    rec = np.frombuffer(self.rfile.read(n), dtype="<f4")
+                    try:
+                        out = room.align(rec, rate, cfg)
+                    except ValueError as e:
+                        room.save_last(dsp, "align", {"rate": rate, "frames": len(rec), "error": str(e)}, rec)
+                        print(f"room align failed: {e}", flush=True)
+                        raise
+                    room.save_last(dsp, "align", {"rate": rate, "frames": len(rec), "result": out}, rec)
+                    print(f"room align: spread {out['spread_ms']} ms, sub {out['sub_phase_deg']} deg, clock "
+                          f"{out['clock_ppm']} ppm, {len(out['warnings'])} warnings", flush=True)
+                    return self._send(200, {"ok": True, "align": out})
+                body = json.loads(self.rfile.read(n) or b"{}")
                 if self.path == "/api/volume":
                     v = float(body["db"]) if "db" in body else float(cfg["volume_db"]) + float(body.get("delta", 0))
                     out = dsp.update({"volume_db": max(-90.0, min(0.0, v))})
@@ -252,6 +329,29 @@ def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None):
                     out = dsp.update(body)
                     if on_night and "night_mode" in body:
                         on_night()
+                elif self.path == "/api/room/preview":
+                    data = {"meas": body["meas"], "floor": body["floor"]}
+                    try:
+                        out = room.correct(body["meas"], body["floor"], cfg)
+                    except ValueError as e:
+                        room.save_last(dsp, "response", {**data, "error": str(e)})
+                        print(f"room response failed: {e}", flush=True)
+                        raise
+                    room.save_last(dsp, "response", {**data, "result": out})
+                    print(f"room response: {len(out['warnings'])} warnings", flush=True)
+                    return self._send(200, {"ok": True, "room": out})
+                elif self.path == "/api/room/apply":
+                    out = room.apply(dsp, body.get("gains_db"), body.get("trims"), body.get("delays"), body.get("inverts"))
+                elif self.path == "/api/room/rec/apply":
+                    out, done = room_report.apply(dsp, body["keys"])
+                    print(f"room rec apply: {done}", flush=True)
+                    return self._send(200, {"ok": True, "config": out, "channels": done})
+                elif self.path == "/api/room/seq":
+                    slots, length = room.sequence(dsp.fs)
+                    dsp.start_sequence(slots, length)
+                    return self._send(200, {"ok": True, "seconds": length / dsp.fs})
+                elif self.path == "/api/room/undo":
+                    out = room.undo(dsp)
                 elif self.path == "/api/test":
                     dsp.start_test(body.get("channel", "FL"), float(body.get("seconds", 5)))
                     out = dsp.cfg
@@ -264,4 +364,12 @@ def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None):
     srv = ThreadingHTTPServer((host, port), H)
     srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    if https_port:
+        try:
+            tls = TlsServer((host, https_port), H)
+            tls.socket = tls_context(os.path.dirname(dsp.path)).wrap_socket(tls.socket, server_side=True,
+                                                                           do_handshake_on_connect=False)
+            threading.Thread(target=tls.serve_forever, daemon=True).start()
+        except (OSError, subprocess.SubprocessError, ssl.SSLError) as e:
+            print(f"https control disabled: {e}", flush=True)
     return srv
