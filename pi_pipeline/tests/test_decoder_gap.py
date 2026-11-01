@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""After a gap in the bursts the AC-3 decoder must not carry the old programme into the
-first frame of the next one (needs PyAV; pipeline.py imports pyalsaaudio, so run on the Pi)."""
+"""After a gap in the bursts neither the decoder overlap nor the frames the upstream encoder
+held back may reach the output (needs PyAV; pipeline.py imports pyalsaaudio, so run on the Pi)."""
 import os
 import sys
 import time
@@ -34,23 +34,38 @@ def burst(p):
     return b"\x72\xf8\x1f\x4e\x01\x00" + (len(p) * 8).to_bytes(2, "little") + bytes(sw) + b"\0" * ((-8 - len(b)) % 6144)
 
 
-def first_frames(gap):
-    t = np.arange(FS) / FS
-    tone = encode(np.stack([0.5 * np.sin(2 * np.pi * 1000 * t)] * 2))
-    hush = encode(np.zeros((2, FS // 4)))
-    d = P.Decoder({"format": "", "codec": "", "decode_err": 0, "bursts": 0, "mode": ""})
-    for f in tone[6:24]:
-        d.feed(burst(f))
-    if gap:
-        time.sleep(P.GAP_S + 0.05)
+t = np.arange(FS) / FS
+tone = encode(np.stack([0.5 * np.sin(2 * np.pi * 1000 * t)] * 2))
+hush = encode(np.zeros((2, FS // 4)))
+stats = {"format": "", "codec": "", "decode_err": 0, "bursts": 0, "mode": ""}
+
+
+def play(d, frames):
     out = []
-    for f in hush[6:9]:
+    for f in frames:
         out += [y for y, _ in d.feed(burst(f))]
-    return np.abs(np.concatenate(out, axis=1)[0]).max()
+    return np.concatenate(out, axis=1) if out else np.zeros((6, 0))
 
 
-keep, cut = first_frames(False), first_frames(True)
-print(f"old tone after the switch: no gap {keep:.4f}, with gap {cut:.6f}")
-ok = keep > 0.01 and cut < keep * 0.01
-print(f"[{'PASS' if ok else 'FAIL'}] gap clears the decoder overlap")
-sys.exit(0 if ok else 1)
+d = P.Decoder(dict(stats))
+first = play(d, tone[6:24])
+n = 18 - P.AC3_HELD_FRAMES
+print(f"[{'PASS' if first.shape[1] == n * 1536 else 'FAIL'}] first start drops {P.AC3_HELD_FRAMES} frames ({first.shape[1] // 1536} of 18 kept)")
+fails = first.shape[1] != n * 1536
+
+after = play(d, hush[6:9])
+keep = float(np.abs(after[0]).max())
+print(f"[{'PASS' if keep > 0.01 else 'FAIL'}] no gap: nothing dropped, the overlap carries on ({after.shape[1] // 1536} frames, peak {keep:.3f})")
+fails |= keep <= 0.01
+
+time.sleep(P.GAP_S + 0.05)
+y = play(d, tone[6:6 + P.AC3_HELD_FRAMES])        # stand-in for the old programme it held back
+ok = y.shape[1] == 0
+print(f"[{'PASS' if ok else 'FAIL'}] after a gap the held frames are dropped ({y.shape[1]} samples out)")
+fails |= not ok
+y = play(d, tone[12:16])
+ok = y.shape[1] == 4 * 1536 and abs(y[0, 0]) < 1e-6 and np.abs(y[0, 480:]).max() > 0.2
+print(f"[{'PASS' if ok else 'FAIL'}] the next frames play, faded in (first {y[0, 0]:.6f}, peak {np.abs(y[0, 480:]).max():.2f})")
+fails |= not ok
+print("ALL PASS" if not fails else "FAILED")
+sys.exit(1 if fails else 0)

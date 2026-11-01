@@ -52,6 +52,11 @@ SLOT = {"FL": 0, "FR": 1, "FC": 2, "LFE": 3, "SL": 4, "BL": 4, "SR": 5, "BR": 5}
 
 FORMAT_NAME = {"ac3": "Dolby Digital", "dca": "DTS"}
 GAP_S = 0.1              # bursts this far apart are not one stream (AC-3 period 32 ms, DTS at most 43 ms)
+# The AC-3 encoder upstream (Apple TV -> TV) holds back the last frames when audio stops and
+# sends them first when audio resumes: measured 2.5 frames of the old programme after every
+# YouTube video change. A receiver that takes a moment to lock never plays them, so drop them.
+AC3_HELD_FRAMES = 3
+FADE_IN = np.linspace(0.0, 1.0, 240, endpoint=False, dtype=np.float32)
 STALE_S = 0.05           # audio waiting to start with no input for this long belongs to a stream that ended
 
 
@@ -99,6 +104,8 @@ class Decoder:
         self.night = lambda: False      # set by main(): AC-3 dynamic range compression on/off
         self.reset_codecs = False       # set when night mode changes; decoders are re-created
         self.t_burst = 0.0
+        self.skip = 0                   # decoded frames still to drop, see AC3_HELD_FRAMES
+        self.fade = False
 
     def reset(self):
         self.parser = Iec61937Parser()
@@ -117,6 +124,8 @@ class Decoder:
                 now = time.monotonic()
                 if now - self.t_burst > GAP_S:         # the overlap still holds the old programme's end
                     self.ctx.pop(codec, None)
+                    self.skip = AC3_HELD_FRAMES if codec == "ac3" else 0
+                    self.fade = True
                 self.t_burst = now
                 ctx = self.ctx.get(codec)
                 if ctx is None:
@@ -144,6 +153,12 @@ class Decoder:
                     kbps = len(payload) * 8 * fr.sample_rate / max(1, fr.samples) / 1000
                     self.stats["format"] = (f"{FORMAT_NAME.get(codec, codec)} {channel_label(names)}"
                                             f" · {kbps:.0f} kbps")
+                    if self.skip:
+                        self.skip -= 1
+                        continue
+                    if self.fade:
+                        self.fade = False
+                        y[:, :len(FADE_IN)] *= FADE_IN
                     # reference for latency: the start of the burst (its frames arrived
                     # before the decoder could run), so the frame wait is counted
                     out.append((y, (8 + len(payload)) / 4.0))
