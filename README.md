@@ -1,4 +1,6 @@
-# rpi-pico-optical-receiver
+# Software-Defined AV Receiver
+
+**Raspberry Pi Pico 2 + Raspberry Pi 5로 만든 5.1채널 홈시어터 프로세서.** 광 입력과 앰프를 빼면 디코드부터 EQ, 업믹스, 룸 코렉션까지 모두 소프트웨어입니다.
 
 TV의 광출력(S/PDIF)을 받아 **Dolby Digital, DTS, PCM을 디코드하고 6채널로 내보내는 DIY 5.1 홈시어터 프로세서**입니다. 광 신호는 Raspberry Pi Pico 2가 PIO로 직접 풀고, Raspberry Pi 5가 디코드와 DSP, 클록 드리프트 보정, 휴대폰 마이크 룸 코렉션을 맡습니다. 조작은 휴대폰 웹 화면으로 합니다.
 
