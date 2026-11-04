@@ -21,7 +21,7 @@ TV의 광출력(S/PDIF)을 받아 **Dolby Digital, DTS, PCM을 디코드하고 6
 ## 신호 흐름
 
 ```mermaid
-flowchart LR
+flowchart TB
   ATV[Apple TV] -->|HDMI| TV
   TV -->|광 S/PDIF| TORX[TORX147L]
   TORX --> PICO["Pico 2<br/>PIO + DMA BMC 디코드"]
