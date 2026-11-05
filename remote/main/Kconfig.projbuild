@@ -1,0 +1,159 @@
+menu "DSP remote"
+
+    menu "Wi-Fi and Pi"
+        config REMOTE_WIFI_SSID
+            string "Wi-Fi SSID"
+            default ""
+            help
+                Put the real value in sdkconfig.secrets (not committed).
+
+        config REMOTE_WIFI_PASSWORD
+            string "Wi-Fi password"
+            default ""
+
+        config REMOTE_PI_HOST
+            string "Pi address (IP or host name)"
+            default ""
+            help
+                Address of the Pi running spdif-pipeline, e.g. 192.168.0.50.
+                An IP address avoids a DNS lookup on every wake-up.
+
+        config REMOTE_PI_PORT
+            int "Pi web API port (http)"
+            default 8080
+
+        config REMOTE_STATIC_IP
+            string "Static IP of the remote (empty = DHCP)"
+            default ""
+            help
+                A static address saves the DHCP exchange (100-1000 ms) at every wake-up.
+
+        config REMOTE_STATIC_NETMASK
+            string "Netmask"
+            default "255.255.255.0"
+
+        config REMOTE_STATIC_GATEWAY
+            string "Gateway (empty = none)"
+            default ""
+
+        config REMOTE_FAST_CONNECT_TIMEOUT_MS
+            int "Timeout of the fast (saved channel/BSSID) connect before a full scan, ms"
+            default 1500
+
+        config REMOTE_POLL_MS
+            int "Status poll interval while the screen is on, ms"
+            default 1000
+    endmenu
+
+    menu "Power"
+        config REMOTE_SCREEN_OFF_S
+            int "Seconds without input before the screen turns off"
+            default 20
+
+        config REMOTE_POWER_OFF_S
+            int "Seconds without input before power is cut (0 = never)"
+            default 60
+
+        config REMOTE_OFF_GPIO
+            int "GPIO driving the Pololu power switch OFF pin (-1 = none, deep sleep instead)"
+            range -1 33
+            default -1
+            help
+                Driven low while running; driven high to cut the power.
+                Without it the remote goes to deep sleep and wakes on the
+                key (IO0 by default) or a touch.
+
+        config REMOTE_BACKLIGHT_PCT
+            int "Backlight brightness, percent (the maximum with auto brightness)"
+            range 5 100
+            default 70
+
+        config REMOTE_AUTO_BRIGHTNESS
+            bool "Backlight follows the room light (on-board light sensor, IO34)"
+            default y
+
+        config REMOTE_BACKLIGHT_MIN_PCT
+            int "Backlight in a dark room, percent"
+            depends on REMOTE_AUTO_BRIGHTNESS
+            range 1 100
+            default 15
+
+        config REMOTE_LDR_BRIGHT_MV
+            int "Light sensor reading at or below which the backlight is at maximum, mV"
+            depends on REMOTE_AUTO_BRIGHTNESS
+            default 300
+            help
+                Lower voltage = more light. Measured about 140 mV in a lit office.
+                The settings screen shows the live reading for tuning.
+
+        config REMOTE_LDR_DARK_MV
+            int "Light sensor reading at or above which the backlight is at minimum, mV"
+            depends on REMOTE_AUTO_BRIGHTNESS
+            default 1200
+            help
+                With the LDR fully dark the divider gives about 1650 mV.
+
+        config REMOTE_BAT_GPIO
+            int "Battery voltage ADC GPIO (-1 = none; ADC1 pins 32-39 only)"
+            range -1 39
+            default -1
+            help
+                The board has no battery sense: IO34 (labelled VBAT in the vendor demo)
+                is a light sensor (1M from 3V3, 1M parallel to an LDR to GND; reads
+                near 0 V in a lit room). For a battery reading, wire a divider from
+                the cell to a free ADC1 pin (IO39 or IO35, both on 3-pin headers).
+
+        config REMOTE_BAT_DIVIDER_X100
+            int "Battery divider ratio x100 (200 = 1:1 divider)"
+            default 200
+
+        config REMOTE_BAT_LOW_MV
+            int "Battery voltage shown as low, mV"
+            default 3500
+    endmenu
+
+    menu "Inputs"
+        config REMOTE_KEY_GPIO
+            int "Key GPIO (-1 = none)"
+            range -1 39
+            default 0
+            help
+                The board's BOOT button is IO0 (10k pull-up, press = low).
+                Short press: mute toggle (or wake). Long press: power off.
+                Must be an RTC GPIO (0, 2, 4, 12-15, 25-27, 32-39) to wake from deep sleep.
+
+        config REMOTE_ENC_A_GPIO
+            int "Rotary encoder A GPIO (-1 = no encoder)"
+            range -1 39
+            default -1
+
+        config REMOTE_ENC_B_GPIO
+            int "Rotary encoder B GPIO"
+            range -1 39
+            default -1
+
+        config REMOTE_ENC_STEPS_PER_DETENT
+            int "Encoder counts per detent (x4 decoding)"
+            default 4
+
+        config REMOTE_ENC_DB_X10
+            int "Volume change per detent, dB x10"
+            default 10
+
+        config REMOTE_VOL_STEP_X10
+            int "Volume change per +/- tap, dB x10"
+            default 10
+
+        config REMOTE_TRIM_STEP_X10
+            int "Channel trim change per +/- tap on the channel page, dB x10"
+            default 5
+    endmenu
+
+    menu "Display"
+        config REMOTE_LCD_SPI_HZ
+            int "ST7789 SPI clock, Hz"
+            default 24000000
+            help
+                The board vendor's example uses 24 MHz (pins go through the GPIO matrix).
+    endmenu
+endmenu
