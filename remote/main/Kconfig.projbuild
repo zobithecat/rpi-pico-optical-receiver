@@ -42,7 +42,7 @@ menu "DSP remote"
 
         config REMOTE_POLL_MS
             int "Status poll interval while the screen is on, ms"
-            default 1000
+            default 500
     endmenu
 
     menu "Power"
@@ -152,8 +152,18 @@ menu "DSP remote"
     menu "Display"
         config REMOTE_LCD_SPI_HZ
             int "ST7789 SPI clock, Hz"
-            default 24000000
+            default 80000000
             help
-                The board vendor's example uses 24 MHz (pins go through the GPIO matrix).
+                MOSI 13 / CLK 14 / CS 15 are the native IO_MUX pins of SPI2 (HSPI), so the
+                bus runs without the GPIO matrix and 80 MHz is possible (a full frame
+                takes about 16 ms instead of 51 ms at the vendor example's 24 MHz).
+                Use 40000000 if the picture shows noise or wrong colours.
+
+        config REMOTE_PERF_LOG
+            bool "Log redraw and touch-to-screen timings (for tuning)"
+            default n
+            help
+                At start: times 10 full-screen redraws. While running: logs the time
+                from each touch to the first panel update it causes.
     endmenu
 endmenu

@@ -10,3 +10,6 @@ typedef bool (*touch_hook_t)(void);
 void display_init(touch_hook_t hook);
 void display_backlight(int percent);    // 0 = off
 void display_sleep(bool sleep);         // panel sleep in/out (backlight is separate)
+
+// Waits until every flush handed to the panel has been sent.
+void display_wait_idle(void);

@@ -18,6 +18,7 @@
 #include "esp_adc/adc_cali.h"
 #include "esp_adc/adc_cali_scheme.h"
 #include "esp_adc/adc_oneshot.h"
+#include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_sleep.h"
 #include "esp_timer.h"
@@ -373,6 +374,20 @@ void app_main(void)
     lv_timer_handler();                          // first frame (cached state) ...
     display_backlight(s_bl_pct);                 // ... then light it
     s_ui_shown_us = esp_timer_get_time();
+#if CONFIG_REMOTE_PERF_LOG
+    {
+        int64_t t0 = esp_timer_get_time();
+        for (int i = 0; i < 10; i++) {
+            lv_obj_invalidate(lv_screen_active());
+            lv_refr_now(NULL);
+            display_wait_idle();
+        }
+        ESP_LOGI(TAG, "full redraw: %lld ms (render + SPI %d Hz), free internal heap %u, largest %u",
+                 (esp_timer_get_time() - t0) / 10000, CONFIG_REMOTE_LCD_SPI_HZ,
+                 heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+                 heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
+    }
+#endif
     ESP_LOGI(TAG, "screen up at %lld ms", esp_timer_get_time() / 1000);
 
 #if CONFIG_REMOTE_KEY_GPIO >= 0

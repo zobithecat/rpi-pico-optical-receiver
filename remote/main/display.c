@@ -17,8 +17,9 @@
 
 static const char *TAG = "display";
 
-#define LCD_HOST SPI3_HOST
-#define BUF_LINES 40
+// SPI2 (HSPI): MOSI 13, CLK 14 and CS 15 are its IO_MUX pins, which allows 80 MHz
+#define LCD_HOST SPI2_HOST
+#define BUF_LINES 80     // 2 x 38 KB: fewer, larger chunks per frame (full redraw 35 -> 28 ms)
 #define BL_TIMER LEDC_TIMER_0
 #define BL_CHANNEL LEDC_CHANNEL_0
 
@@ -26,15 +27,27 @@ static esp_lcd_panel_handle_t s_panel;
 static i2c_master_dev_handle_t s_touch;
 static touch_hook_t s_hook;
 static bool s_swallow;
+static volatile uint32_t s_flush_started, s_flush_done;
+#if CONFIG_REMOTE_PERF_LOG
+static int64_t s_press_us;      // touch-down time, cleared by the first flush after it
+#endif
 
 static bool on_trans_done(esp_lcd_panel_io_handle_t io, esp_lcd_panel_io_event_data_t *e, void *ctx)
 {
+    s_flush_done++;
     lv_display_flush_ready((lv_display_t *)ctx);
     return false;
 }
 
 static void flush(lv_display_t *disp, const lv_area_t *area, uint8_t *px)
 {
+#if CONFIG_REMOTE_PERF_LOG
+    if (s_press_us) {
+        ESP_LOGI(TAG, "touch -> first flush %lld ms", (esp_timer_get_time() - s_press_us) / 1000);
+        s_press_us = 0;
+    }
+#endif
+    s_flush_started++;
     lv_draw_sw_rgb565_swap(px, lv_area_get_size(area));     // the panel wants big-endian RGB565
     esp_lcd_panel_draw_bitmap(s_panel, area->x1, area->y1, area->x2 + 1, area->y2 + 1, px);
 }
@@ -54,6 +67,11 @@ static void touch_read(lv_indev_t *indev, lv_indev_data_t *data)
     if (!was_pressed && s_hook && s_hook()) {
         s_swallow = true;     // this touch only woke the screen
     }
+#if CONFIG_REMOTE_PERF_LOG
+    if (!was_pressed && !s_swallow) {
+        s_press_us = esp_timer_get_time();
+    }
+#endif
     was_pressed = true;
     if (s_swallow) {
         data->state = LV_INDEV_STATE_RELEASED;
@@ -75,6 +93,13 @@ void display_backlight(int percent)
 {
     ledc_set_duty(LEDC_HIGH_SPEED_MODE, BL_CHANNEL, (uint32_t)percent * 255 / 100);
     ledc_update_duty(LEDC_HIGH_SPEED_MODE, BL_CHANNEL);
+}
+
+void display_wait_idle(void)
+{
+    while (s_flush_done != s_flush_started) {
+        esp_rom_delay_us(50);
+    }
 }
 
 void display_sleep(bool sleep)

@@ -52,10 +52,17 @@ static lv_obj_t *s_ch_name[NUM_CH], *s_ch_val[NUM_CH];
 static int s_light_mv = -1, s_light_pct = -1;
 static int64_t s_reset_armed_until;     // RESET needs a second tap within 3 s
 
+static lv_timer_t *s_refresh_timer;
+
+// Every user action: keep the auto-off timer from expiring, and redraw now rather than
+// at the next refresh tick.
 static void input(void)
 {
     if (s_on_input) {
         s_on_input();
+    }
+    if (s_refresh_timer) {
+        lv_timer_ready(s_refresh_timer);
     }
 }
 
@@ -561,6 +568,6 @@ void ui_init(void (*on_input)(void))
     on_page(NULL);
 
     settings_build(scr);
-    lv_timer_create(refresh, 50, NULL);
+    s_refresh_timer = lv_timer_create(refresh, 20, NULL);
     refresh(NULL);
 }
