@@ -392,7 +392,11 @@ static void render(net_status_t st)
     lv_label_set_text(s_lbl_mode, v->stereo ? "2.0" : "5.1");
     set_on(s_btn_upmix, v->upmix, C_ACC);
     for (int i = 0; i < NUM_CH; i++) {
-        lv_label_set_text_fmt(s_ch_val[i], "%+.1f", (double)v->ch[i].trim_db);
+        // snprintf, not lv_label_set_text_fmt: LVGL's own printf is built without
+        // float support (LV_USE_FLOAT off) and would print no number at all
+        char t[12];
+        snprintf(t, sizeof(t), "%+.1f", (double)v->ch[i].trim_db);
+        lv_label_set_text(s_ch_val[i], t);
         lv_obj_set_style_text_color(s_ch_val[i], lv_color_hex(v->ch[i].mute ? C_MUT : C_FG), 0);
         set_on(s_ch_name[i], v->ch[i].mute, C_BAD);
     }

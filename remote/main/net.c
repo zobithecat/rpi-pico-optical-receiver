@@ -128,14 +128,17 @@ void net_channel_delta(int ch, float db)
     }
     xSemaphoreTake(s_lock, portMAX_DELAY);
     s_pending.ch_trim[ch] += db;
+    float queued = s_pending.ch_trim[ch];
     s_version++;
     xSemaphoreGive(s_lock);
+    ESP_LOGI(TAG, "trim %s %+.1f dB (queued %+.1f)", CH_NAMES[ch], (double)db, (double)queued);
     kick();
 }
 
 void net_set_channel_mute(int ch, bool on)
 {
     if (ch >= 0 && ch < NUM_CH) {
+        ESP_LOGI(TAG, "mute %s %s", CH_NAMES[ch], on ? "on" : "off");
         set_flag(&s_pending.ch_mute[ch], on);
     }
 }
@@ -543,6 +546,7 @@ static bool send_actions(void)
         }
         snprintf(body + n, sizeof(body) - n, "}");
         ok = post("/api/channel", body, done_channel, i);
+        ESP_LOGI(TAG, "POST /api/channel %s -> %s", body, ok ? "ok" : "failed");
     }
 
     // whatever is left in flight goes back in front of newer actions
