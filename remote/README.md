@@ -7,6 +7,7 @@ Pi 5의 `spdif-pipeline` 웹 API(`pi_pipeline/web.py`)를 공유기 Wi‑Fi로 �
 [LiPo] → [TP4056 충전/보호] → [Pololu 푸시버튼 스위치 LV] → 보드 VIN
                                          ↑ OFF ← GPIO(설정값)
 보드 ── Wi‑Fi(공유기) ── Pi 5 :8080  GET /api/status, POST /api/volume …
+                     └── Home Assistant :8123  (선택) 씬·조명·TV 버튼, 지금 재생 중
 ```
 
 > **검증 상태:** 실제 보드 없이 작성했습니다. 확인한 것은 ① ESP-IDF 빌드가 경고 0개로 통과, ② JSON 파싱 호스트 테스트 통과, ③ 실제 Pi의 `/api/status` 응답을 같은 코드로 해석한 결과까지입니다.
@@ -100,6 +101,12 @@ cp sdkconfig.secrets.example sdkconfig.secrets
 | `REMOTE_ENC_STEPS_PER_DETENT` / `_DB_X10` | 4 / 10 | 엔코더 한 칸당 카운트 수, 한 칸당 볼륨 변화 dB×10 |
 | `REMOTE_VOL_STEP_X10` | 10 | −/+ 한 번 누를 때 볼륨 변화 dB×10 |
 | `REMOTE_TRIM_STEP_X10` | 5 | 채널 페이지에서 한 번 누를 때 트림 변화 dB×10 |
+| `REMOTE_HA_URL` | 빈 값 | Home Assistant 주소(예: `http://192.168.0.10:8123`). 비어 있으면 HA 페이지가 없습니다. https는 지원하지 않습니다 |
+| `REMOTE_HA_TOKEN` | 빈 값 | HA 장기 액세스 토큰. **`sdkconfig.secrets`에만** 쓰세요 |
+| `REMOTE_HA_BUTTONS` | 빈 값 | `이름=엔티티`를 쉼표로 구분, 최대 6개. 아래 [3페이지](#3페이지-home-assistant) 참고 |
+| `REMOTE_HA_MEDIA` | 빈 값 | 지금 재생 중을 보여 줄 `media_player` 엔티티 |
+| `REMOTE_HA_SENSORS` | 빈 값 | `이름=센서`를 쉼표로 구분, 최대 3개. HA 페이지에 값이 한 줄로 나옵니다 |
+| `REMOTE_HA_POLL_MS` | 2000 | HA 페이지가 보일 때 상태를 가져오는 주기 |
 | `REMOTE_LCD_SPI_HZ` | 80000000 | 화면 SPI 클럭. 화면에 노이즈나 색 깨짐이 보이면 40000000으로 |
 | `REMOTE_PERF_LOG` | n | 전체 화면 다시 그리기 시간, 터치 → 화면 갱신 시간을 로그로 출력(튜닝용) |
 
@@ -131,7 +138,7 @@ curl -s http://192.168.0.50:8080/api/status > /tmp/status.json && ./test/run_hos
 
 ## 화면
 
-240×320 세로 화면입니다. 위에 상태줄이 있고, 그 아래는 **좌우로 스와이프하는 두 페이지**(메인, 채널)입니다. 맨 아래 점 두 개가 현재 페이지를 표시합니다.
+240×320 세로 화면입니다. 위에 상태줄이 있고, 그 아래는 **좌우로 스와이프하는 페이지**(메인, 채널, HA를 설정했으면 Home Assistant)입니다. 맨 아래 점이 현재 페이지를 표시합니다.
 
 ### 1페이지: 메인
 
@@ -158,7 +165,7 @@ curl -s http://192.168.0.50:8080/api/status > /tmp/status.json && ./test/run_hos
 - **포맷 배지**: Pi의 `pipeline.format`("Dolby Digital 5.1 · 640 kbps")을 이름과 비트레이트로 나눠 표시합니다. 신호가 없으면 회색 배지에 링크 상태(`no signal` 등)를 보여 줍니다.
 - **−/+**: 한 번 누를 때마다 1 dB, 길게 누르면 반복됩니다.
 - −/+는 **손을 뗄 때** 한 단계 움직입니다(길게 누르면 반복). 버튼 위에서 시작한 스와이프가 볼륨을 바꾸지 않게 하려는 것입니다.
-- 화면 글자는 영어입니다. LVGL 기본 폰트에 한글이 없어서, 한글 폰트를 넣으면 이미지가 수백 KB 커지기 때문입니다.
+- 메인/채널/설정 화면 글자는 영어(Montserrat)입니다. HA 페이지만 한글 폰트(Noto Sans KR)를 씁니다. 버튼 이름과 곡 제목에 한글이 많기 때문입니다.
 
 ### 2페이지: 채널 레벨
 
@@ -178,6 +185,61 @@ CHANNEL TRIM   (tap name = mute)
 - **채널 이름을 누르면 그 채널만 뮤트**됩니다(이름 칸이 빨갛게, 값이 회색으로 바뀜). 다시 누르면 해제됩니다.
 - 볼륨과 마찬가지로 연결 전에 누른 값은 모았다가 보냅니다. 같은 채널의 트림과 뮤트는 요청 하나로 묶어서 보냅니다.
 - 웹 페이지의 "채널 레벨"과 같은 값이라서 어느 쪽에서 바꿔도 서로 반영됩니다(리모컨은 0.5초마다 갱신).
+
+### 3페이지: Home Assistant
+
+`REMOTE_HA_URL`과 `REMOTE_HA_TOKEN`, 그리고 버튼이나 미디어 플레이어를 하나 이상 설정하면 채널 페이지 오른쪽에 생깁니다.
+
+```
+[ ▶ 곡 제목 (두 줄까지)      ]  ← REMOTE_HA_MEDIA: 제목/아티스트, 누르면 재생/일시정지
+[   아티스트                ]
+[ 온도   | 습도 | 이슬점  ]     ← REMOTE_HA_SENSORS, 최대 3개
+[ 22.5°C | 39%  | 7.8°C   ]
+[ 거실     ] [ 부엌     ]       ← REMOTE_HA_BUTTONS, 2열 × 최대 3줄
+[ 블라인드 ]                      파랑 = 켜짐/열림, 회색 글자 = 상태 모름
+```
+
+설정 예(`sdkconfig.secrets`):
+
+```
+CONFIG_REMOTE_HA_URL="http://192.168.0.10:8123"
+CONFIG_REMOTE_HA_TOKEN="..."
+CONFIG_REMOTE_HA_BUTTONS="거실=switch.living_1,블라인드=cover.blind_1+cover.blind_2@33,TV=media_player.tv"
+CONFIG_REMOTE_HA_MEDIA="media_player.living_room"
+CONFIG_REMOTE_HA_SENSORS="온도=sensor.living_temperature,습도=sensor.living_humidity,이슬점=sensor.living_dew_point"
+```
+
+- 토큰은 HA에서 프로필 → 보안 → 장기 액세스 토큰 → 토큰 만들기로 발급합니다.
+- 엔티티 종류에 따라 누를 때 하는 일이 다릅니다.
+
+  | 도메인 | 누르면 | 상태 표시 |
+  |---|---|---|
+  | `scene`, `script` | `turn_on` | 없음(보내는 동안 어두워짐) |
+  | `button`, `input_button` | `press` | 없음 |
+  | `automation` | `trigger` | 없음 |
+  | `light`, `switch`, `fan`, `input_boolean`, `media_player` | 화면에 보이는 상태의 반대로 `turn_on`/`turn_off` | 켜짐이면 파랑 |
+  | `cover` (블라인드) | `@닫힘위치`가 있으면 `set_cover_position` 100 / 닫힘위치, 없으면 `open_cover`/`close_cover` | 열림 쪽에 가까우면 파랑 |
+  | 그 밖 | `homeassistant/toggle` | 없음 |
+
+- 토글은 Pi 버튼과 마찬가지로 `toggle` 대신 **화면에 보인 상태의 반대 값**을 보냅니다. 상태를 아직 모를 때만 `toggle`을 씁니다(블라인드는 모르면 엽니다).
+- **블라인드:** `블라인드=cover.a+cover.b@33`처럼 `+`로 여러 개를 묶고, `@33`으로 "닫힘" 위치를 정합니다(열림은 100). 블라인드는 끝까지 가는 데 약 45초가 걸리고 위치를 10초마다만 알려 줍니다. 그래서 누른 뒤에는 HA가 그 방향에 도착했다고 알릴 때까지(최대 90초) **누른 방향을 계속 보여 줍니다.** 움직이는 도중에 다시 누르면 바로 반대 방향으로 바뀝니다.
+  - HA의 "열었다 닫기" 스크립트(현재 위치가 90 미만이면 열기)를 버튼에 걸면, 열리는 도중에 누른 것도 "아직 90 미만"이라 다시 열기가 됩니다. 실제로 이 문제가 있어서 블라인드를 직접 연결하는 방식으로 바꿨습니다.
+- 누른 즉시 화면이 바뀌고, 전송은 별도 작업(`ha.c`)에서 합니다. HA가 느리거나 꺼져 있어도 Pi 조작은 영향을 받지 않습니다. 응답이 없으면 1초마다 다시 보내고, HA가 거부하면(토큰 오류, 없는 엔티티) 버립니다.
+- 상태와 센서 값은 **HA 페이지가 보이는 동안에만** 2초마다(`REMOTE_HA_POLL_MS`) 가져옵니다. 센서 값은 HA 상태에 단위를 붙여 그대로 보여 주고, 아직 못 읽었으면 `...`, 센서가 꺼져 있으면 `-`입니다. 버튼을 누른 뒤에는 0.4초 뒤에 한 번 더 확인합니다.
+- 페이지 아래에 `HA: waiting for Wi-Fi` / `HA not reachable` / `HA token rejected`가 뜨면 각각 Wi‑Fi 연결 전, 주소 오류나 HA 꺼짐, 토큰 오류입니다.
+- **한글이 됩니다.** 버튼 이름(최대 7글자)과 곡 제목/아티스트를 Noto Sans KR로 그립니다. `이름=` 없이 쓰면 엔티티 이름을 대문자로 씁니다(`light.living_room` → `LIVING ROOM`).
+- 한글 폰트는 KS X 1001의 2,350자와 자모, ASCII만 들어 있습니다. 그 밖의 글자(이모지, 드문 한자)는 빠집니다. 긴 제목은 글자 중간이 아니라 글자 단위로 잘린 뒤 `...`로 줄여 보입니다.
+- 폰트 때문에 펌웨어가 1.4 MB → 2.0 MB가 되어, 앱 파티션을 4 MB 플래시 끝까지(`partitions.csv`, 3.9 MB) 늘렸습니다. NVS 위치는 그대로라 저장된 AP와 상태는 유지됩니다.
+
+#### 한글 폰트 다시 만들기
+
+`main/fonts/font_kr_{14,18}.{c,bin}`은 생성된 파일입니다. 글자 집합이나 크기를 바꾸려면 [Noto Sans KR](https://github.com/notofonts/noto-cjk)(`Sans/SubsetOTF/KR/NotoSansKR-Regular.otf`)을 받아서 다시 만드세요. `freetype-py`가 필요합니다.
+
+```bash
+python3 tools/make_kr_font.py ~/Downloads/NotoSansKR-Regular.otf
+```
+
+폰트 라이선스는 SIL OFL 1.1이고 `main/fonts/OFL.txt`에 있습니다.
 
 ### 자동 밝기
 
@@ -268,7 +330,7 @@ and the last Pi state.
 실제 보드가 없어서 아래는 모두 **추정이거나 제조사 예제를 따른 것**입니다. 처음 플래시할 때 확인할 순서이기도 합니다.
 
 1. 화면 초기화(ST7789, 색 반전, RGB 순서, 24 MHz) — 제조사 예제와 같은 설정이지만 IDF에서 직접 돌려 보지 않았습니다.
-2. 터치 좌표 방향 — 제조사 예제처럼 원시 좌표를 그대로 씁니다. 좌우나 상하가 뒤집히면 `display.c`의 `touch_read`에서 고치세요.
+2. 터치 좌표 — 방향은 실기에서 맞았습니다. 다만 화면 좌우 끝 근처를 누르면 x가 0–5 / 238로 읽혀서 가장자리 버튼(볼륨 −/+, 채널 이름, 채널 +) 바로 바깥에 떨어졌습니다. 그래서 그 버튼들은 모양은 그대로 두고 터치 영역만 화면 끝까지(6–8 px) 넓혔습니다.
 3. 시작 시간(목표 0.6–1초)과 저장된 채널/BSSID로 빠르게 연결되는지.
 4. Pololu OFF 동작, USB와 배터리를 함께 연결했을 때의 역류(위 경고).
 5. 딥슬립 중 CST816D 터치로 깨어나는지(컨트롤러가 자체 절전에 들어가면 INT를 내지 않을 수 있음). 키(IO0)로 깨어나는 것은 ESP32 사양상 가능합니다.
@@ -276,6 +338,7 @@ and the last Pi state.
 7. 엔코더 방향과 한 칸당 카운트 수.
 8. 자동 밝기 기준값(사무실에서 140 mV만 측정). 스와이프 페이지 전환, 채널 페이지, 손으로 가렸을 때 밝기가 줄어드는 것, 설정 화면 터치와 RESET은 실기에서 확인했습니다.
 9. 실제 Wi‑Fi에서 Pi로 보내는 POST(볼륨/뮤트 등). 요청 본문은 `web.py` 코드와 대조했고, 실행 중인 Pi에는 상태 GET만 했습니다(라이브 설정은 바꾸지 않음).
+10. Home Assistant: 실제 집 HA로 확인한 것은 블라인드 열기/닫기(움직이는 중 방향 전환 포함, 로그와 HA 기록), 재생/일시정지 카드 탭(로그 HTTP 200), 지금 재생 중 한글 제목 표시와 거실 온도·습도·이슬점 줄(화면)입니다. 스위치 토글은 화면으로만 확인했고 로그로는 확인하지 않았습니다.
 
 ## 나중에 붙일 것: 지금 재생 중(Spotify/AirPlay)
 
@@ -291,9 +354,14 @@ and the last Pi state.
 |---|---|
 | `main/main.c` | 시작 순서, 자동 꺼짐, 키·엔코더, 배터리, 자동 밝기 |
 | `main/display.c` | ST7789 + CST816D + LVGL 연결 |
-| `main/ui.c` | 화면 구성과 갱신, 스와이프 페이지(메인/채널), 설정 화면(RESTART/RESET) |
+| `main/ui.c` | 화면 구성과 갱신, 스와이프 페이지(메인/채널/HA), 설정 화면(RESTART/RESET) |
 | `main/net.c` | Wi‑Fi 빠른 연결, HTTP, 대기열, NVS 캐시 |
 | `main/api_parse.c` | Pi API JSON 해석(호스트 테스트 대상) |
+| `main/ha.c` | Home Assistant 서비스 호출과 상태 폴링(별도 작업) |
+| `main/ha_parse.c` | HA 버튼 설정·상태 JSON 해석(호스트 테스트 대상) |
+| `main/fonts/` | HA 페이지용 한글 폰트(생성 파일)와 OFL 라이선스 |
+| `tools/make_kr_font.py` | 한글 폰트 생성기(freetype → LVGL 형식) |
+| `partitions.csv` | 앱 파티션 3.9 MB(한글 폰트 때문) |
 | `main/board.h` | 보드에 고정된 핀 |
 | `main/Kconfig.projbuild` | 설정 항목(`idf.py menuconfig` → DSP remote) |
 | `test/` | 호스트 테스트 |

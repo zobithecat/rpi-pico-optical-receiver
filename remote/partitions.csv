@@ -1,0 +1,7 @@
+# Same layout as ESP-IDF's "single factory app (large)", with the app partition grown
+# to the rest of the 4 MB flash: the Korean fonts (main/fonts) need about 0.6 MB.
+# NVS stays at 0x9000, so the saved Wi-Fi AP and cached state survive the change.
+# Name,   Type, SubType, Offset,  Size
+nvs,      data, nvs,     0x9000,  0x6000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 0x3F0000,

@@ -60,6 +60,7 @@ void net_set_active(bool active);
 
 // True while there are actions not yet confirmed by the Pi.
 bool net_busy(void);
+bool net_wifi_up(void);     // Wi-Fi associated and an address set (for ha.c)
 
 typedef struct {
     char ssid[33];

@@ -189,6 +189,11 @@ bool net_busy(void)
     return busy;
 }
 
+bool net_wifi_up(void)
+{
+    return s_link_up;
+}
+
 // ---------------------------------------------------------------- NVS cache
 
 bool state_load(remote_state_t *out)

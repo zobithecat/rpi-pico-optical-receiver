@@ -149,6 +149,53 @@ menu "DSP remote"
             default 5
     endmenu
 
+    menu "Home Assistant"
+        config REMOTE_HA_URL
+            string "Home Assistant address (empty = no HA page)"
+            default ""
+            help
+                For example http://192.168.0.10:8123. Plain http on the home network;
+                https is not supported. Put it in sdkconfig.secrets.
+
+        config REMOTE_HA_TOKEN
+            string "Long-lived access token"
+            default ""
+            help
+                HA: your profile -> Security -> Long-lived access tokens -> Create token.
+                Put it in sdkconfig.secrets, never in a tracked file.
+
+        config REMOTE_HA_BUTTONS
+            string "Buttons: Label=entity, ... (up to 6)"
+            default ""
+            help
+                Comma-separated, for example
+                  Movie=scene.movie,Lights=light.living_room,TV=media_player.tv
+                scene/script/button/automation run when tapped; light/switch/fan/
+                input_boolean/media_player turn on/off and show their state.
+                Without "Label=" the button shows the entity's name in capitals.
+                Labels may be Korean (up to 7 syllables): the HA page has a Hangul font.
+
+        config REMOTE_HA_MEDIA
+            string "Media player for 'now playing' (empty = none)"
+            default ""
+            help
+                For example media_player.living_room. Its title and artist are shown at
+                the top of the HA page; tapping that card is play/pause.
+
+        config REMOTE_HA_SENSORS
+            string "Sensors: Label=entity, ... (up to 3)"
+            default ""
+            help
+                Shown as a row of values on the HA page, for example
+                  온도=sensor.living_temperature,습도=sensor.living_humidity
+                The value is the entity's state with its unit.
+
+        config REMOTE_HA_POLL_MS
+            int "State poll interval while the HA page is shown, ms"
+            range 500 30000
+            default 2000
+    endmenu
+
     menu "Display"
         config REMOTE_LCD_SPI_HZ
             int "ST7789 SPI clock, Hz"

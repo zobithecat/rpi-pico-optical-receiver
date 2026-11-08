@@ -24,6 +24,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "ha.h"
 #include "lvgl.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
@@ -80,6 +81,7 @@ static void screen(bool on)
         display_sleep(true);
     }
     net_set_active(on);
+    ha_set_active(on);
 }
 
 static void save_state(void)
@@ -95,8 +97,8 @@ static void save_state(void)
 static void power_off(void)
 {
     ESP_LOGI(TAG, "power off");
-    // give queued actions a moment to reach the Pi
-    for (int i = 0; i < 30 && net_busy(); i++) {
+    // give queued actions a moment to reach the Pi and HA
+    for (int i = 0; i < 30 && (net_busy() || ha_busy()); i++) {
         vTaskDelay(pdMS_TO_TICKS(100));
     }
     save_state();
@@ -365,6 +367,7 @@ void app_main(void)
     remote_state_t cached = {0};
     bool have_cache = state_load(&cached);
     net_start(have_cache ? &cached : NULL);     // Wi-Fi comes up while the panel initialises
+    ha_start();
 
     display_init(on_touch);
     ui_init(input_seen);

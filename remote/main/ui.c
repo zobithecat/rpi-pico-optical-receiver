@@ -1,5 +1,6 @@
 // Screens of the remote (240 x 320, portrait). A status bar on top, then two pages
-// that are swiped left/right (dots at the bottom show which one):
+// (three with Home Assistant configured) that are swiped left/right (dots at the bottom
+// show which one):
 //
 // page 1 (main)
 //   [dot] status                 3.92 V  [gear]
@@ -11,6 +12,11 @@
 //
 // page 2 (channels): one row per output channel
 //   [ FL ] [ - ]  +2.0  [ + ]               name: tap = mute that channel
+//
+// page 3 (Home Assistant, ha.c)
+//   [ > Song title (2 lines) / artist ]     now playing: tap = play/pause
+//   [ 온도 22.5°C | 습도 39% | 이슬점 7.8°C ]   sensors (up to 3)
+//   [ MOVIE   ] [ LIGHTS  ]                 up to 6 buttons; blue = on
 //
 // The gear in the status bar opens the settings panel: Wi-Fi/Pi details, RESTART,
 // RESET (forget the saved AP and the cached state, then restart) and BACK.
@@ -26,6 +32,7 @@
 #include "lvgl.h"
 #include "sdkconfig.h"
 #include "board.h"
+#include "ha.h"
 #include "state.h"
 
 #define C_BG 0x0d0d10
@@ -39,6 +46,11 @@
 
 #define TOP_H 26       // status bar height
 
+// Noto Sans KR with Montserrat as fallback (main/fonts, tools/make_kr_font.py): HA names
+// and song titles are often Korean. The rest of the UI keeps Montserrat.
+LV_FONT_DECLARE(font_kr_14)
+LV_FONT_DECLARE(font_kr_18)
+
 static void (*s_on_input)(void);
 static lv_obj_t *s_dot, *s_net, *s_bat, *s_badge, *s_badge_lbl, *s_info, *s_vol, *s_db;
 static lv_obj_t *s_btn_mute, *s_btn_night, *s_btn_mode, *s_btn_upmix;
@@ -47,7 +59,11 @@ static remote_state_t s_view;
 static int s_bat_mv = -1;
 static bool s_bat_dirty;
 static lv_obj_t *s_set, *s_set_info, *s_btn_reset, *s_lbl_reset;
-static lv_obj_t *s_tv, *s_tile_main, *s_tile_ch, *s_dots[2];
+static lv_obj_t *s_tv, *s_tile_main, *s_tile_ch, *s_tile_ha, *s_dots[3];
+static int s_ndots;
+static lv_obj_t *s_ha_btn[HA_MAX_BUTTONS], *s_ha_lbl[HA_MAX_BUTTONS];
+static lv_obj_t *s_ha_card, *s_ha_icon, *s_ha_title, *s_ha_artist, *s_ha_status;
+static lv_obj_t *s_ha_sens[HA_MAX_SENSORS];
 static lv_obj_t *s_ch_name[NUM_CH], *s_ch_val[NUM_CH];
 static int s_light_mv = -1, s_light_pct = -1;
 static int64_t s_reset_armed_until;     // RESET needs a second tap within 3 s
@@ -107,9 +123,24 @@ static void on_ch_mute(lv_event_t *e)
 
 static void on_page(lv_event_t *e)
 {
-    bool ch_page = lv_tileview_get_tile_active(s_tv) == s_tile_ch;
-    lv_obj_set_style_bg_color(s_dots[0], lv_color_hex(ch_page ? 0x3a3a46 : C_MUT), 0);
-    lv_obj_set_style_bg_color(s_dots[1], lv_color_hex(ch_page ? C_MUT : 0x3a3a46), 0);
+    lv_obj_t *t = lv_tileview_get_tile_active(s_tv);
+    int page = t == s_tile_ch ? 1 : (s_tile_ha && t == s_tile_ha) ? 2 : 0;
+    for (int i = 0; i < s_ndots; i++) {
+        lv_obj_set_style_bg_color(s_dots[i], lv_color_hex(i == page ? C_MUT : 0x3a3a46), 0);
+    }
+    ha_set_visible(page == 2);      // HA is polled only while its page is shown
+    input();
+}
+
+static void on_ha(lv_event_t *e)
+{
+    ha_press((int)(intptr_t)lv_event_get_user_data(e));
+    input();
+}
+
+static void on_ha_media(lv_event_t *e)
+{
+    ha_media_play_pause();
     input();
 }
 
@@ -416,6 +447,106 @@ static void render_battery(void)
     lv_obj_set_style_text_color(s_bat, lv_color_hex(s_bat_mv < CONFIG_REMOTE_BAT_LOW_MV ? C_BAD : C_MUT), 0);
 }
 
+static void render_ha(const ha_view_t *v)
+{
+    for (int i = 0; i < v->n; i++) {
+        uint32_t bg = v->btn[i].busy ? 0x3a3a46 : v->btn[i].on == 1 ? C_ACC : C_CARD;
+        lv_obj_set_style_bg_color(s_ha_btn[i], lv_color_hex(bg), 0);
+        bool unknown = v->btn[i].toggle && v->btn[i].on < 0 && !v->btn[i].busy;
+        lv_obj_set_style_text_color(s_ha_lbl[i], lv_color_hex(unknown ? C_MUT : C_FG), 0);
+    }
+    for (int i = 0; i < v->ns; i++) {
+        lv_label_set_text(s_ha_sens[i], v->sens[i].value[0] ? v->sens[i].value : "...");
+    }
+    if (s_ha_card) {
+        const char *st = v->media.state;
+        int on = ha_state_on(st);
+        lv_label_set_text(s_ha_icon, strcmp(st, "playing") == 0 ? LV_SYMBOL_PLAY :
+                                     strcmp(st, "paused") == 0  ? LV_SYMBOL_PAUSE :
+                                     on == 0                    ? LV_SYMBOL_POWER : LV_SYMBOL_STOP);
+        lv_label_set_text(s_ha_title, v->media.title[0] ? v->media.title :
+                                      on == 0 ? "Off" : st[0] ? st : "-");
+        lv_label_set_text(s_ha_artist, v->media.artist);
+    }
+    static const char *const TEXT[] = {
+        [HA_OFF] = "", [HA_WAIT] = "HA: waiting for Wi-Fi", [HA_OK] = "",
+        [HA_UNREACHABLE] = "HA not reachable", [HA_AUTH] = "HA token rejected",
+    };
+    lv_label_set_text(s_ha_status, TEXT[v->status]);
+    lv_obj_set_style_text_color(s_ha_status, lv_color_hex(v->status == HA_WAIT ? C_MUT : C_BAD), 0);
+}
+
+static void build_ha_page(lv_obj_t *pg)
+{
+    ha_view_t v;
+    ha_view(&v);
+    int y = 4;
+    if (v.has_media) {
+        s_ha_card = button(pg, 4, 2, 232, 84);
+        lv_obj_set_style_pad_all(s_ha_card, 8, 0);
+        lv_obj_add_event_cb(s_ha_card, on_ha_media, LV_EVENT_CLICKED, NULL);
+        s_ha_icon = label(s_ha_card, &lv_font_montserrat_20, C_MUT);
+        lv_obj_align(s_ha_icon, LV_ALIGN_LEFT_MID, 0, 0);
+        // title on up to two lines, "..." after that
+        s_ha_title = label(s_ha_card, &font_kr_18, C_FG);
+        lv_obj_set_size(s_ha_title, 184, 2 * font_kr_18.line_height);
+        lv_label_set_long_mode(s_ha_title, LV_LABEL_LONG_DOT);
+        lv_obj_align(s_ha_title, LV_ALIGN_TOP_LEFT, 28, -2);
+        s_ha_artist = label(s_ha_card, &font_kr_14, C_MUT);
+        lv_obj_set_width(s_ha_artist, 184);
+        lv_label_set_long_mode(s_ha_artist, LV_LABEL_LONG_DOT);
+        lv_obj_align(s_ha_artist, LV_ALIGN_TOP_LEFT, 28, 2 * font_kr_18.line_height + 2);
+        y = 94;
+    }
+    if (v.ns) {
+        // one column per sensor: name above, value below
+        lv_obj_t *strip = lv_obj_create(pg);
+        lv_obj_set_pos(strip, 4, y);
+        lv_obj_set_size(strip, 232, 48);
+        lv_obj_set_style_radius(strip, 12, 0);
+        lv_obj_set_style_border_width(strip, 0, 0);
+        lv_obj_set_style_pad_all(strip, 0, 0);
+        lv_obj_set_style_bg_color(strip, lv_color_hex(C_CARD), 0);
+        lv_obj_remove_flag(strip, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_remove_flag(strip, LV_OBJ_FLAG_CLICKABLE);
+        int cw = 232 / v.ns;
+        for (int i = 0; i < v.ns; i++) {
+            lv_obj_t *n = label(strip, &font_kr_14, C_MUT);
+            lv_obj_set_width(n, cw);
+            lv_obj_set_style_text_align(n, LV_TEXT_ALIGN_CENTER, 0);
+            lv_label_set_long_mode(n, LV_LABEL_LONG_CLIP);
+            lv_label_set_text(n, v.sens[i].label);
+            lv_obj_set_pos(n, i * cw, 3);
+            s_ha_sens[i] = label(strip, &font_kr_18, C_FG);
+            lv_obj_set_width(s_ha_sens[i], cw);
+            lv_obj_set_style_text_align(s_ha_sens[i], LV_TEXT_ALIGN_CENTER, 0);
+            lv_label_set_long_mode(s_ha_sens[i], LV_LABEL_LONG_CLIP);
+            lv_obj_set_pos(s_ha_sens[i], i * cw, 22);
+        }
+        y += 54;
+    }
+    // button rows share what is left above the page dots (3 rows: shorter buttons)
+    int rows = (v.n + 1) / 2;
+    int pitch = rows ? (BOARD_LCD_H - TOP_H - 28 - y) / rows : 60;
+    pitch = pitch > 60 ? 60 : pitch;
+    for (int i = 0; i < v.n; i++) {
+        lv_obj_t *b = button(pg, 4 + (i % 2) * 118, y + (i / 2) * pitch, 114, pitch - 4);
+        lv_obj_set_style_pad_all(b, 4, 0);
+        lv_obj_add_event_cb(b, on_ha, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        lv_obj_t *l = label(b, &font_kr_18, C_FG);
+        lv_obj_set_width(l, 106);
+        lv_obj_set_style_text_align(l, LV_TEXT_ALIGN_CENTER, 0);
+        lv_label_set_long_mode(l, LV_LABEL_LONG_DOT);
+        lv_label_set_text(l, v.btn[i].label);
+        lv_obj_center(l);
+        s_ha_btn[i] = b;
+        s_ha_lbl[i] = l;
+    }
+    s_ha_status = label(pg, &lv_font_montserrat_14, C_MUT);
+    lv_obj_align(s_ha_status, LV_ALIGN_TOP_MID, 0, y + rows * pitch + 2);
+    render_ha(&v);
+}
+
 static void refresh(lv_timer_t *t)
 {
     static uint32_t last_ver = UINT32_MAX;
@@ -427,6 +558,15 @@ static void refresh(lv_timer_t *t)
         last_ver = ver;
         last_busy = busy;
         render(st);
+    }
+    if (s_tile_ha) {
+        static uint32_t last_ha = UINT32_MAX;
+        ha_view_t hv;
+        uint32_t hver = ha_view(&hv);
+        if (hver != last_ha) {
+            last_ha = hver;
+            render_ha(&hv);
+        }
     }
     if (s_bat_dirty) {
         s_bat_dirty = false;
@@ -487,7 +627,12 @@ void ui_init(void (*on_input)(void))
     lv_obj_set_style_bg_opa(s_tv, LV_OPA_TRANSP, 0);
     lv_obj_set_scrollbar_mode(s_tv, LV_SCROLLBAR_MODE_OFF);
     s_tile_main = lv_tileview_add_tile(s_tv, 0, 0, LV_DIR_RIGHT);
-    s_tile_ch = lv_tileview_add_tile(s_tv, 1, 0, LV_DIR_LEFT);
+    bool ha = ha_enabled();
+    s_tile_ch = lv_tileview_add_tile(s_tv, 1, 0, ha ? LV_DIR_LEFT | LV_DIR_RIGHT : LV_DIR_LEFT);
+    if (ha) {
+        s_tile_ha = lv_tileview_add_tile(s_tv, 2, 0, LV_DIR_LEFT);
+        lv_obj_remove_flag(s_tile_ha, LV_OBJ_FLAG_SCROLLABLE);
+    }
     lv_obj_add_event_cb(s_tv, on_page, LV_EVENT_VALUE_CHANGED, NULL);
     // the tiles themselves do not scroll: a drag goes to the tileview (page change)
     lv_obj_remove_flag(s_tile_main, LV_OBJ_FLAG_SCROLLABLE);
@@ -515,6 +660,10 @@ void ui_init(void (*on_input)(void))
     lv_obj_t *lp = label(plus, &lv_font_montserrat_28, C_FG);
     lv_label_set_text(lp, LV_SYMBOL_PLUS);
     lv_obj_center(lp);
+    // the touch panel reads presses near the side edges as x = 0..5 / 238..239,
+    // just outside these buttons: stretch their touch area to the screen edge
+    lv_obj_set_ext_click_area(minus, 8);
+    lv_obj_set_ext_click_area(plus, 8);
     lv_obj_add_event_cb(minus, on_vol, LV_EVENT_ALL, (void *)(intptr_t)-1);
     lv_obj_add_event_cb(plus, on_vol, LV_EVENT_ALL, (void *)(intptr_t)1);
     s_vol = label(pg, &lv_font_montserrat_48, C_FG);
@@ -546,6 +695,8 @@ void ui_init(void (*on_input)(void))
         lv_obj_center(nl);
         lv_obj_t *dn = button(pg, 62, y, 54, 38);
         lv_obj_t *up = button(pg, 180, y, 54, 38);
+        lv_obj_set_ext_click_area(s_ch_name[i], 6);     // edge buttons: see the volume buttons
+        lv_obj_set_ext_click_area(up, 6);
         lv_obj_add_event_cb(dn, on_trim, LV_EVENT_ALL, (void *)(intptr_t)(i * 2));
         lv_obj_add_event_cb(up, on_trim, LV_EVENT_ALL, (void *)(intptr_t)(i * 2 + 1));
         lv_obj_t *dl = label(dn, &lv_font_montserrat_20, C_FG);
@@ -560,11 +711,16 @@ void ui_init(void (*on_input)(void))
         lv_obj_set_pos(s_ch_val[i], 118, y + 9);
     }
 
+    if (s_tile_ha) {
+        build_ha_page(s_tile_ha);
+    }
+
     // page dots
-    for (int i = 0; i < 2; i++) {
+    s_ndots = s_tile_ha ? 3 : 2;
+    for (int i = 0; i < s_ndots; i++) {
         s_dots[i] = lv_obj_create(scr);
         lv_obj_set_size(s_dots[i], 6, 6);
-        lv_obj_set_pos(s_dots[i], BOARD_LCD_W / 2 - 9 + i * 12, BOARD_LCD_H - 9);
+        lv_obj_set_pos(s_dots[i], BOARD_LCD_W / 2 - 3 - (s_ndots - 1) * 6 + i * 12, BOARD_LCD_H - 9);
         lv_obj_set_style_radius(s_dots[i], LV_RADIUS_CIRCLE, 0);
         lv_obj_set_style_border_width(s_dots[i], 0, 0);
         lv_obj_remove_flag(s_dots[i], LV_OBJ_FLAG_CLICKABLE);
