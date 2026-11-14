@@ -1,14 +1,17 @@
-# Pi 실시간 S/PDIF 파이프라인 (Pico 2 → AC-3/DTS/PCM → 6채널)
+# Pi 실시간 S/PDIF 파이프라인 (광입력 → AC-3/DTS/PCM → 6채널)
 
-Raspberry Pi 5에서 Pico 2의 S/PDIF 스트림을 받아 실시간으로 처리하는 데몬입니다.
+Raspberry Pi 5에서 S/PDIF 스트림을 받아 실시간으로 처리하는 데몬입니다. 입력은 MAYA의 광입력(ALSA 캡처)이나 Pico 2(USB CDC)입니다.
 
 1. IEC 61937 비트스트림이면 AC-3 / DTS를 디코드하고, 비트스트림이 아니면 PCM 2.0을 그대로 통과시킵니다.
 2. 소스와 출력 사이의 클록 드리프트를 보정합니다.
 3. MAYA(USB 6채널, ALSA 순서 FL FR FC LFE RL RR)로 출력합니다.
 
 ```
-Pico 2 (USB CDC, 프레임당 uint32 = 16비트 워드 A | B<<16)
-  └─ PicoReader 스레드: 's'로 스트림 시작, 신호 끊김이나 샘플레이트 변경 시 자동 재시작
+MAYA 광입력 (ALSA 캡처 S16_LE 2ch)  또는  Pico 2 (USB CDC, 프레임당 uint32 = 16비트 워드 A | B<<16)
+  └─ InputReader 스레드 (--input auto|spdif|pico)
+       ├─ spdif: 'PCM Capture Source' = 'Spdif Rx', 240프레임씩 읽기, 오류 시 다시 열기, 44.1 kHz 소스면 그 속도로 다시 열기
+       ├─ pico: 's'로 스트림 시작, 신호 끊김이나 샘플레이트 변경 시 자동 재시작
+       └─ auto: Pico tty가 있으면 pico, 없으면 spdif (캡처 중 Pico가 꽂히면 넘어감)
        └─ Iec61937Parser: Pa/Pb 동기 → Pc 타입(AC-3 = 1, DTS = 11/12/13) → 페이로드 바이트 스왑
             ├─ 버스트 → PyAV(libavcodec) ac3 / dca 디코드 → 채널 이름으로 6채널 배치
             └─ 버스트가 4096프레임 동안 없음 → PCM 2.0 → FL/FR (나머지 채널 0)
@@ -147,6 +150,9 @@ python3 ~/pi_pipeline/pipeline.py --device hw:CARD=U5,DEV=0      # MAYA 6채널 
 
 | 옵션 | 기본값 | 설명 |
 |---|---|---|
+| `--input` | `auto` | 입력. `spdif`(MAYA 광입력), `pico`, `auto`(Pico가 있으면 Pico) |
+| `--capture-device` / `--capture-source` | `hw:CARD=U5,DEV=0` / `Spdif Rx` | `spdif` 입력의 캡처 장치와 믹서 값 (`none`이면 믹서를 건드리지 않음) |
+| `--tty` | 첫 `/dev/ttyACM*` | Pico 시리얼 장치 |
 | `--format` | `S24_3LE` | 출력 포맷. `S16_LE`, `S32_LE`도 가능 |
 | `--target-ms` | 40 | FIFO 목표 수위 |
 | `--period` / `--periods` | 240 / 6 | ALSA 주기 크기와 주기 수 |
@@ -159,13 +165,14 @@ python3 ~/pi_pipeline/pipeline.py --device hw:CARD=U5,DEV=0      # MAYA 6채널 
 | `--seconds` | | 지정 시간 후 종료 |
 | `--recenter-ms` | 30 | 이 이상 수위가 높으면 즉시 재정렬 |
 
-2초마다 상태 줄을 출력합니다: link, mode, codec, fs_in, in_rate, level, corr(ppm), bursts, underruns, overflows, recenters, settle, decode_err, xruns.
+2초마다 상태 줄을 출력합니다: input, link, mode, codec, fs_in, in_rate, level, corr(ppm), bursts, underruns, overflows, recenters, settle, decode_err, xruns, in_xruns(캡처 오류).
 
 ## 시험
 
 | 파일 | 내용 |
 |---|---|
 | `tests/test_iec61937.py` | 버스트를 이어 붙이면 원본 .ac3/.dts와 바이트 단위로 같은지, 디코드되는지, PCM→AC-3→PCM 전환이 되는지, PCM이 비트 그대로 통과하는지 |
+| `tests/test_capture_input.py` | 가짜 캡처 장치로: 캡처한 AC-3가 디코드되는지, 44.1 kHz 소스면 다시 여는지, 읽기 오류 뒤 다시 여는지, auto에서 Pico가 꽂히면 넘어가는지 |
 | `tests/test_resampler.py` | 48→48, 44.1→48 kHz, 비율 ±500 ppm 흔들림에서 SNR 88–122 dB인지 |
 | `tests/sim_drift.py` | 폐루프 시뮬레이션: −800 ~ +500 ppm, AC-3/DTS/PCM 블록 크기, 언더런 0 |
 | `tests/live_loopback.sh` | 실기 시험 (아래 참고) |

@@ -2,7 +2,7 @@
 
 > 광 입력과 앰프를 빼면 신호 해석, 디코드, EQ, 업믹스, 룸 코렉션까지 전부 소프트웨어로 하는 AV 리시버
 
-TV의 광출력(S/PDIF)을 받아 **Dolby Digital, DTS, PCM을 디코드하고 6채널로 내보내는 DIY 5.1 홈시어터 프로세서**입니다. 광 신호는 Raspberry Pi Pico 2가 PIO로 직접 풀고, Raspberry Pi 5가 디코드와 DSP, 클록 드리프트 보정, 휴대폰 마이크 룸 코렉션을 맡습니다. 조작은 휴대폰 웹 화면으로 합니다.
+TV의 광출력(S/PDIF)을 받아 **Dolby Digital, DTS, PCM을 디코드하고 6채널로 내보내는 DIY 5.1 홈시어터 프로세서**입니다. 광 신호는 Raspberry Pi Pico 2가 PIO로 직접 풀거나, 6채널 DAC인 ESI MAYA U5의 광입력으로 받습니다. Raspberry Pi 5가 디코드와 DSP, 클록 드리프트 보정, 휴대폰 마이크 룸 코렉션을 맡습니다. 조작은 휴대폰 웹 화면으로 합니다.
 
 <p align="center">
   <img src="docs/images/dashboard.png" width="32%" alt="컨트롤 화면: 입력 포맷, 마스터 볼륨, Up-MixWow">
@@ -12,7 +12,9 @@ TV의 광출력(S/PDIF)을 받아 **Dolby Digital, DTS, PCM을 디코드하고 6
 
 ## 무엇을 하나요
 
-- **광입력 수신:** Pico 2가 TORX147L 수광 모듈의 BMC 신호를 PIO와 DMA로 디코드하고, IEC 60958 프레임을 그대로 USB로 보냅니다. 별도 S/PDIF 수신 칩이 없습니다.
+- **광입력 수신:** 두 가지 중 하나로 받습니다.
+  - **MAYA U5 광입력:** 사운드카드가 받은 S/PDIF를 ALSA 캡처로 그대로 읽습니다. 추가 부품이 없습니다.
+  - **Pico 2 + TORX147L:** Pico 2가 수광 모듈의 BMC 신호를 PIO와 DMA로 직접 디코드해 USB로 보냅니다. S/PDIF 수신 칩이 없습니다.
 - **디코드:** Pi 5가 IEC 61937 버스트를 찾아 Dolby Digital(AC-3)과 DTS를 풀고, 일반 PCM 2.0은 그대로 통과시킵니다. 포맷이 바뀌면 자동으로 따라갑니다.
 - **클록 드리프트 보정:** TV와 사운드카드의 클록 차이를 FIFO 수위로 재서 가변 비율 리샘플러로 맞춥니다. 끊김이나 늘어짐 없이 계속 재생됩니다.
 - **6채널 DSP:** 베이스 매니지먼트, 채널별 레벨·딜레이·극성·PEQ, 20밴드 GEQ, 마스터 볼륨, 리미터가 들어 있습니다.
@@ -25,9 +27,11 @@ TV의 광출력(S/PDIF)을 받아 **Dolby Digital, DTS, PCM을 디코드하고 6
 ```mermaid
 flowchart TB
   ATV[Apple TV] -->|HDMI| TV
-  TV -->|광 S/PDIF| TORX[TORX147L]
-  TORX --> PICO["Pico 2<br/>PIO + DMA BMC 디코드"]
-  PICO -->|"USB CDC<br/>IEC 60958 워드"| PARSE
+  TV -->|광 S/PDIF| MAYAIN["MAYA U5 광입력<br/>ALSA 캡처"]
+  MAYAIN -->|"USB 오디오<br/>16비트 워드"| PARSE
+  TV -.->|"또는 광 S/PDIF"| TORX[TORX147L]
+  TORX -.-> PICO["Pico 2<br/>PIO + DMA BMC 디코드"]
+  PICO -.->|"USB CDC<br/>IEC 60958 워드"| PARSE
   subgraph PI[Raspberry Pi 5]
     PARSE["IEC 61937 파서<br/>AC-3 / DTS / PCM"] --> DEC["PyAV 디코드"]
     DEC --> FIFO["FIFO + 드리프트 보정<br/>가변 비율 리샘플러"]
@@ -43,10 +47,10 @@ flowchart TB
 
 | 부품 | 역할 | 비고 |
 |---|---|---|
-| Toshiba TORX147L | 광 수신 모듈 | 3.3 V 구동. 데이터시트 권장 디커플링(VCC 직렬 47 µH, 0.1 µF)은 아직 미장착 |
-| Raspberry Pi Pico 2 (RP2350) | S/PDIF 디코드, USB 전송 | `clk_sys` 200 MHz, 펌웨어 v3.1 |
+| Toshiba TORX147L | 광 수신 모듈 (Pico 입력을 쓸 때) | 3.3 V 구동. 데이터시트 권장 디커플링(VCC 직렬 47 µH, 0.1 µF)은 아직 미장착 |
+| Raspberry Pi Pico 2 (RP2350) | S/PDIF 디코드, USB 전송 (선택) | `clk_sys` 200 MHz, 펌웨어 v3.1 |
 | Raspberry Pi 5 (1 GB) | 디코드, DSP, 웹 서버 | Debian 13, Python 3.13. 5 V 5 A 전원 권장 |
-| ESI MAYA U5 | USB 6채널 DAC | ALSA `hw:CARD=U5`, S24_3LE 48 kHz |
+| ESI MAYA U5 | USB 6채널 DAC, 광입력 | ALSA `hw:CARD=U5`, 출력 S24_3LE 48 kHz, 광입력 캡처 S16_LE 2채널 |
 | TPA3116 6채널 보드 | 파워 앰프 | 24 V, 입력은 10핀 헤더 |
 | Yamaha TSS-10 | 5.1 스피커 | 위성 5개 + 우퍼 |
 
@@ -62,7 +66,19 @@ Pico와 MAYA는 Pi 5의 서로 다른 USB 컨트롤러에 꽂습니다. 이렇�
 
 ## 기능 자세히
 
-### 1. 광입력 수신 (Pico 2)
+### 1. 광입력 수신
+
+`--input` 옵션으로 고릅니다. 기본값 `auto`는 Pico가 꽂혀 있으면 Pico를, 없으면 MAYA 광입력을 씁니다. 컨트롤 화면 입력 카드에 지금 쓰는 입력이 나옵니다.
+
+**MAYA U5 광입력 (`--input spdif`)**
+
+MAYA의 녹음 입력을 `Spdif Rx`로 맞추고 2채널 16비트로 캡처합니다. 들어오는 데이터는 Pico가 보내던 것과 같은 형식이라 파서부터 뒤는 그대로 씁니다.
+
+- **비트 투명성 실측:** Apple TV의 Dolby Digital 5.1(640 kbps)을 60초 캡처해 AC-3 프레임 1874개의 CRC를 직접 검사했고, 모두 맞았습니다. 24비트로 받아도 아래 8비트는 0이었습니다.
+- **클록:** MAYA 캡처가 들어오는 S/PDIF 클록을 따라가서 샘플 빠짐이나 겹침이 없었습니다. 측정한 입력 속도가 44.1 kHz에 가까우면 그 속도로 다시 엽니다.
+- **설정:** 캡처 장치는 `--capture-device`, 믹서 값은 `--capture-source`로 바꿉니다.
+
+**Pico 2 + TORX147L (`--input pico`)**
 
 TORX147L 출력을 GP2로 받아, PIO 프로그램이 BMC 셀의 길이(1T/2T/3T)를 재서 DMA 링에 넣습니다. core1이 프리앰블(B/M/W), 패리티, 192프레임 블록을 검사하며 서브프레임을 복원하고, core0이 USB CDC로 보냅니다.
 
@@ -145,6 +161,7 @@ API 목록은 [`pi_pipeline/web.py`](pi_pipeline/web.py) 머리말에 있습니�
 | 항목 | 결과 |
 |---|---|
 | 광 라운드트립 (AC-3, DTS) | 원본과 비트 단위 일치 |
+| MAYA 광입력 캡처 (Dolby Digital 5.1, 60초) | AC-3 프레임 1874개 모두 CRC 일치, 실사용 1분간 언더런·디코드 오류 0, 지연 약 47 ms |
 | Pico → Pi 5 USB CDC | 약 1024 KB/s (MAYA 6채널 재생 중에도 유지) |
 | 실시간 시험, 드리프트 ±300 ppm 주입 | 보정값이 주입값을 따라가고, 드롭아웃·xrun 0 |
 | Pi 내부 지연 | 약 47 ms |
@@ -199,6 +216,7 @@ python3 tests/test_dsp.py
 python3 tests/test_room.py
 python3 tests/test_resampler.py
 python3 tests/test_decoder_gap.py   # Pi에서 (PyAV, pyalsaaudio 필요)
+python3 tests/test_capture_input.py # Pi에서 (PyAV 필요, 가짜 캡처 장치 사용)
 ```
 
 ## 폴더 구조
@@ -226,6 +244,7 @@ python3 tests/test_decoder_gap.py   # Pi에서 (PyAV, pyalsaaudio 필요)
 
 - **포맷:** 광 S/PDIF는 Dolby TrueHD, Atmos, DTS-HD MA를 실어 나르지 못합니다. Dolby Digital 5.1과 DTS 코어까지이고, PCM은 2채널까지입니다.
 - **AV 싱크:** Pi 지연 약 47 ms에 TV 쪽 지연이 더해져, 측정상 소리가 화면보다 약 150 ms 늦었습니다. HDMI 오디오 추출기로 TV를 건너뛰는 방법을 검토 중입니다.
+- **MAYA 광입력:** DTS는 아직 MAYA 입력으로 재 보지 않았습니다. 광케이블이 빠졌을 때 MAYA가 무엇을 보내는지 확인하지 않아서, 이 입력에서는 "신호 없음" 표시가 나오지 않습니다.
 - **TORX147L 디커플링:** 데이터시트 권장 부품(47 µH, 0.1 µF)을 달지 않았습니다. 무신호일 때 발진한 기록이 있으니 다는 걸 권합니다.
 - **보안:** 웹 API에 인증이 없습니다. 신뢰하는 네트워크에서만 여세요.
 - **룸 코렉션:** 폰 마이크로 재기 때문에 한 지점의 대략적인 보정입니다. 측정용 USB 마이크(예: miniDSP UMIK-1) 지원은 아직 없습니다.

@@ -141,7 +141,8 @@ function render(s){
  const p=s.pipeline,d=s.dsp;cfg=d.config;
  const on=p.link==="streaming";
  $("fmt").textContent=on?(p.format||"판별 중…"):(p.link==="no signal"?"신호 없음":p.link);$("fmt").className="fmt"+(on?"":" off");
- $("st").innerHTML=`<span><span class="dot ${on?"on":""}"></span><b>${p.link}</b></span><span>${p.mode} · ${p.codec}</span>`+
+ $("st").innerHTML=`<span><span class="dot ${on?"on":""}"></span><b>${p.link}</b></span>`+
+  `<span>${{pico:"Pico 광입력",spdif:"MAYA 광입력"}[p.input]||"입력 –"}</span><span>${p.mode} · ${p.codec}</span>`+
   `<span>${p.fs_in||"–"} Hz</span><span>지연 ${p.latency_ms?(+p.latency_ms).toFixed(0)+" ms":"–"}</span>`+
   `<span>버퍼 ${(+p.level_ms).toFixed(1)} ms</span><span>보정 ${(+p.corr_ppm).toFixed(0)} ppm</span>`+
   (p.xruns?`<span>xrun ${p.xruns}</span>`:"")+(d.config_error?`<span style="color:var(--bad)">설정 오류: ${d.config_error}</span>`:"");
@@ -250,8 +251,8 @@ def start(dsp, stats, host="0.0.0.0", port=8080, on_night=None, https_port=HTTPS
             if self.path == "/api/room/recs":
                 return self._send(200, {"ok": True, "recs": room.recs(dsp)})
             if self.path == "/api/status":
-                keys = ("link", "mode", "codec", "format", "latency_ms", "latency_out_ms", "fs_in", "in_rate", "level_ms", "corr_ppm", "underruns",
-                        "overflows", "recenters", "decode_err", "xruns", "bursts")
+                keys = ("input", "link", "mode", "codec", "format", "latency_ms", "latency_out_ms", "fs_in", "in_rate", "level_ms", "corr_ppm", "underruns",
+                        "overflows", "recenters", "decode_err", "xruns", "in_xruns", "bursts")
                 return self._send(200, {"pipeline": {k: stats.get(k, 0) for k in keys}, "dsp": dsp.status()})
             self._send(404, {"error": "not found"})
 

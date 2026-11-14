@@ -2,6 +2,7 @@
 """Real-time optical S/PDIF pipeline on the Raspberry Pi:
 
   Pico 2 stream (USB CDC, raw 16-bit stereo S/PDIF words)
+  or the interface's own optical input (ALSA capture, same words; --input)
     -> IEC 61937 burst parser -> AC-3 / DTS decode (libavcodec via PyAV)
        or PCM 2.0 passthrough when there are no bursts
     -> 6-channel FIFO
@@ -10,10 +11,10 @@
     -> DSP (dsp.py: bass management, trim/delay/PEQ, volume, limiter; web.py control page/API)
     -> ALSA 6-channel output (MAYA: FL FR FC LFE RL RR)
 
-Threads: the reader thread talks to the Pico and decodes; the main thread runs
+Threads: the reader thread reads the input (Pico or ALSA capture) and decodes; the main thread runs
 the output loop, paced by blocking ALSA writes of one period.
 
-usage: pipeline.py [--device hw:CARD=U5,DEV=0] [--format S24_3LE] [--target-ms 40]
+usage: pipeline.py [--input auto|pico|spdif] [--device hw:CARD=U5,DEV=0] [--format S24_3LE] [--target-ms 40]
                    [--sim-drift-ppm 0] [--seconds 0] [--dsp-config FILE] [--http 0.0.0.0:8080]
 """
 import argparse
@@ -23,6 +24,7 @@ import os
 import re
 import select
 import sys
+import termios
 import threading
 import time
 import tty
@@ -179,13 +181,30 @@ class Decoder:
         return out
 
 
-class PicoReader(threading.Thread):
-    """Keeps a Pico stream running and feeds decoded audio into the FIFO."""
+CAPTURE_RATES = (48000, 44100)
+CAPTURE_PERIOD = 240
 
-    def __init__(self, fifo, stats, tty_path=None, sim_drift_ppm=0.0):
+
+class InputReader(threading.Thread):
+    """Keeps an S/PDIF input running and feeds decoded audio into the FIFO.
+
+    source "pico":  the Pico 2 stream over USB CDC
+    source "spdif": the interface's own optical input through ALSA capture (the MAYA U5
+                    passes IEC 61937 bit-exact: 60 s of AC-3 640 kbps, every frame CRC-good)
+    source "auto":  the Pico when its tty exists, otherwise the interface input
+    Both deliver the same thing: s16le stereo words at the S/PDIF frame rate.
+    """
+    RATE_WINDOW_S = 2.0
+
+    def __init__(self, fifo, stats, source="auto", tty_path=None, capture_device="hw:CARD=U5,DEV=0",
+                 capture_source="Spdif Rx", sim_drift_ppm=0.0):
         super().__init__(daemon=True)
         self.fifo, self.stats = fifo, stats
+        self.source = source
         self.tty_path = tty_path
+        self.cap_dev, self.cap_source = capture_device, capture_source
+        self.cap_rate = CAPTURE_RATES[0]
+        self.cap_fail = 0
         self.dec = Decoder(stats)
         self.fs_std = None
         self.streaming = False
@@ -196,14 +215,30 @@ class PicoReader(threading.Thread):
             self.sim = VarResampler(OUT_CH)
             self.sim_ratio = 1.0 / (1.0 + sim_drift_ppm * 1e-6)
 
-    def _open(self):
+    def _pico_path(self):
         path = self.tty_path or next(iter(sorted(glob.glob("/dev/ttyACM*"))), None)
-        if not path:
-            return None
-        fd = os.open(path, os.O_RDWR | os.O_NOCTTY)
-        tty.setraw(fd)
-        os.set_blocking(fd, False)
-        return fd
+        return path if path and os.path.exists(path) else None
+
+    def _push(self, blocks, t_read):
+        for y, lag in blocks:
+            if self.sim is not None:
+                self.sim.push(y)
+                n = int((self.sim.pending() - 70) / self.sim_ratio)
+                if n > 0 and self.sim.can_produce(n, self.sim_ratio):
+                    self.fifo.put(self.sim.produce(n, self.sim_ratio).astype(np.float32), t_read)
+            else:
+                self.fifo.put(y, t_read - lag / self.fs_std)
+
+    def run(self):
+        while not self.stop:
+            pico = self.source == "pico" or (self.source == "auto" and self._pico_path())
+            self.stats["input"] = "pico" if pico else "spdif"
+            if pico:
+                self._pico_session()
+            else:
+                self._capture_session()
+
+    # --- Pico 2 over USB CDC -------------------------------------------------
 
     @staticmethod
     def _read_until(fd, marker, timeout):
@@ -218,80 +253,149 @@ class PicoReader(threading.Thread):
                     pass
         return buf
 
-    def _push(self, blocks, t_read):
-        for y, lag in blocks:
-            if self.sim is not None:
-                self.sim.push(y)
-                n = int((self.sim.pending() - 70) / self.sim_ratio)
-                if n > 0 and self.sim.can_produce(n, self.sim_ratio):
-                    self.fifo.put(self.sim.produce(n, self.sim_ratio).astype(np.float32), t_read)
-            else:
-                self.fifo.put(y, t_read - lag / self.fs_std)
-
-    def run(self):
-        while not self.stop:
-            fd = None
-            try:
-                fd = self._open()
-                if fd is None:
-                    self.stats["link"] = "no pico"
-                    time.sleep(1)
-                    continue
-                os.write(fd, b"x")                       # stop any stream left running
-                self._read_until(fd, b"\nSTREAM END", 0.5)
-                os.write(fd, b"s")
-                buf = self._read_until(fd, b"STREAM ", 15)
-                buf += self._read_until(fd, b"\n", 2) if b"STREAM " in buf else b""
-                m = re.search(rb"STREAM START fs=([\d.]+) std=(\d+)", buf)
-                if not m:
-                    self.stats["link"] = "no signal"
-                    time.sleep(0.5)
-                    continue
-                self.fs_std = int(m.group(2))
-                self.stats["fs_in"] = self.fs_std
-                self.stats["link"] = "streaming"
-                self.dec.reset()
-                if self.sim is not None:
-                    self.sim.reset()
-                data = buf.split(b"STREAM START", 1)[1].split(b"\n", 1)[1]
-                self.streaming = True
-                log(f"stream start: fs={m.group(1).decode()} std={self.fs_std}")
-                last_data = time.monotonic()
-                win_t, win_frames, carry = time.monotonic(), 0, b""
-                self._push(self.dec.feed(data), time.monotonic())
-                while not self.stop:
-                    r, _, _ = select.select([fd], [], [], 0.1)
-                    now = time.monotonic()
-                    if r:
-                        chunk = os.read(fd, 65536)
-                        if chunk:
-                            last_data = now
-                            win_frames += len(chunk) // 4
-                            self._push(self.dec.feed(chunk), now)
-                    if now - last_data > 0.5:
-                        log("stream: no data for 0.5 s (signal lost?) -> restart")
-                        break
-                    if now - win_t >= 2.0:
-                        rate = win_frames / (now - win_t)
-                        self.stats["in_rate"] = rate
-                        if abs(rate / self.fs_std - 1) > 0.01:
-                            log(f"stream: input rate {rate:.0f} != {self.fs_std} -> restart (rate change?)")
-                            break
-                        win_t, win_frames = now, 0
-                self.streaming = False
-                self.stats["link"] = "restarting"
-                os.write(fd, b"x")
-                self._read_until(fd, b"\nSTREAM END", 2)
-            except OSError as e:
-                self.streaming = False
-                self.stats["link"] = f"error {e.errno}"
+    def _pico_session(self):
+        fd = None
+        try:
+            path = self._pico_path()
+            if not path:
+                self.stats["link"] = "no pico"
                 time.sleep(1)
-            finally:
-                if fd is not None:
-                    try:
-                        os.close(fd)
-                    except OSError:
-                        pass
+                return
+            fd = os.open(path, os.O_RDWR | os.O_NOCTTY)
+            tty.setraw(fd)
+            os.set_blocking(fd, False)
+            os.write(fd, b"x")                       # stop any stream left running
+            self._read_until(fd, b"\nSTREAM END", 0.5)
+            os.write(fd, b"s")
+            buf = self._read_until(fd, b"STREAM ", 15)
+            buf += self._read_until(fd, b"\n", 2) if b"STREAM " in buf else b""
+            m = re.search(rb"STREAM START fs=([\d.]+) std=(\d+)", buf)
+            if not m:
+                self.stats["link"] = "no signal"
+                time.sleep(0.5)
+                return
+            self.fs_std = int(m.group(2))
+            self.stats["fs_in"] = self.fs_std
+            self.stats["link"] = "streaming"
+            self.dec.reset()
+            if self.sim is not None:
+                self.sim.reset()
+            data = buf.split(b"STREAM START", 1)[1].split(b"\n", 1)[1]
+            self.streaming = True
+            log(f"stream start: fs={m.group(1).decode()} std={self.fs_std}")
+            last_data = time.monotonic()
+            win_t, win_frames = time.monotonic(), 0
+            self._push(self.dec.feed(data), time.monotonic())
+            while not self.stop:
+                r, _, _ = select.select([fd], [], [], 0.1)
+                now = time.monotonic()
+                if r:
+                    chunk = os.read(fd, 65536)
+                    if chunk:
+                        last_data = now
+                        win_frames += len(chunk) // 4
+                        self._push(self.dec.feed(chunk), now)
+                if now - last_data > 0.5:
+                    log("stream: no data for 0.5 s (signal lost?) -> restart")
+                    break
+                if now - win_t >= self.RATE_WINDOW_S:
+                    rate = win_frames / (now - win_t)
+                    self.stats["in_rate"] = rate
+                    if abs(rate / self.fs_std - 1) > 0.01:
+                        log(f"stream: input rate {rate:.0f} != {self.fs_std} -> restart (rate change?)")
+                        break
+                    win_t, win_frames = now, 0
+            self.streaming = False
+            self.stats["link"] = "restarting"
+            os.write(fd, b"x")
+            self._read_until(fd, b"\nSTREAM END", 2)
+        except (OSError, termios.error) as e:
+            self.streaming = False
+            self.stats["link"] = f"error {e.args[0] if e.args else e}"
+            time.sleep(1)
+        finally:
+            if fd is not None:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+
+    # --- the interface's own S/PDIF input (ALSA capture) ---------------------
+
+    def _select_capture_source(self):
+        """Point the interface's capture mux at its S/PDIF receiver (MAYA U5: 'PCM Capture
+        Source' = 'Spdif Rx'); the setting lives in the device, so it is applied on every open."""
+        m = re.search(r"CARD=([^,]+)", self.cap_dev)
+        if not self.cap_source or self.cap_source.lower() == "none" or not m:
+            return
+        import subprocess
+        r = subprocess.run(["amixer", "-q", "-c", m.group(1), "cset", "name=PCM Capture Source", self.cap_source],
+                           capture_output=True, text=True)
+        if r.returncode:
+            log(f"could not set {m.group(1)} capture source to {self.cap_source!r}: {r.stderr.strip()}")
+
+    def _capture_session(self):
+        import alsaaudio
+        try:
+            self._select_capture_source()
+            pcm = alsaaudio.PCM(alsaaudio.PCM_CAPTURE, alsaaudio.PCM_NORMAL, device=self.cap_dev, channels=2,
+                                rate=self.cap_rate, format=alsaaudio.PCM_FORMAT_S16_LE,
+                                periodsize=CAPTURE_PERIOD, periods=4)
+        except alsaaudio.ALSAAudioError as e:
+            self.stats["link"] = "no input device"
+            if self.cap_fail % 30 == 0:
+                log(f"cannot open capture {self.cap_dev}: {e} (retrying every 1 s)")
+            self.cap_fail += 1
+            time.sleep(1)
+            return
+        self.cap_fail = 0
+        rate = self.cap_rate
+        try:
+            self.fs_std = rate
+            self.stats["fs_in"] = rate
+            self.stats["link"] = "streaming"
+            self.dec.reset()
+            if self.sim is not None:
+                self.sim.reset()
+            self.streaming = True
+            log(f"capture start: {self.cap_dev} ({self.cap_source}) {rate} Hz")
+            win_t = t_pico = time.monotonic()
+            win_frames = 0
+            while not self.stop:
+                try:
+                    n, data = pcm.read()
+                except alsaaudio.ALSAAudioError as e:
+                    n, data = -1, str(e)
+                now = time.monotonic()
+                if n < 0:                                # overrun or device gone: reopen
+                    self.stats["in_xruns"] += 1
+                    log(f"capture: read failed ({data or n}) -> reopen")
+                    break
+                if n:
+                    win_frames += n
+                    self._push(self.dec.feed(data[:n * 4]), now)
+                if now - win_t >= self.RATE_WINDOW_S:
+                    measured = win_frames / (now - win_t)
+                    self.stats["in_rate"] = measured
+                    near = min(CAPTURE_RATES, key=lambda r: abs(r - measured))
+                    if near != rate and abs(measured / near - 1) < 0.01:
+                        # the interface follows the incoming clock: reopen at the source's rate
+                        log(f"capture: input runs at {measured:.0f} Hz, not {rate} -> reopen at {near}")
+                        self.cap_rate = near
+                        break
+                    win_t, win_frames = now, 0
+                if self.source == "auto" and now - t_pico >= 1.0:
+                    t_pico = now
+                    if self._pico_path():
+                        log("capture: Pico appeared -> switching input to the Pico")
+                        break
+        finally:
+            self.streaming = False
+            self.stats["link"] = "restarting"
+            try:
+                pcm.close()
+            except alsaaudio.ALSAAudioError:
+                pass
 
 
 class AlsaOut:
@@ -404,7 +508,13 @@ def main():
     ap.add_argument("--seconds", type=float, default=0, help="exit after this long (0 = run forever)")
     ap.add_argument("--status-every", type=float, default=2.0)
     ap.add_argument("--tap", help="also write the produced output (float32, 6ch interleaved) to this file")
-    ap.add_argument("--tty")
+    ap.add_argument("--input", default="auto", choices=["auto", "pico", "spdif"],
+                    help="pico: Pico 2 over USB; spdif: the interface's own optical input (ALSA capture); "
+                         "auto: the Pico when it is plugged in, otherwise the interface input")
+    ap.add_argument("--capture-device", default="hw:CARD=U5,DEV=0", help="ALSA capture device for --input spdif")
+    ap.add_argument("--capture-source", default="Spdif Rx",
+                    help="value for the card's 'PCM Capture Source' mixer control ('none' to leave it)")
+    ap.add_argument("--tty", help="Pico tty (default: first /dev/ttyACM*)")
     a = ap.parse_args()
     tap = open(a.tap, "wb") if a.tap else None
     tap_post = open(a.tap_post, "wb") if a.tap_post else None
@@ -418,14 +528,14 @@ def main():
         rt = "normal priority"
 
     stats = collections.defaultdict(int)
-    stats.update(mode="idle", codec="-", link="starting", fs_in=0)
+    stats.update(mode="idle", codec="-", link="starting", fs_in=0, input="")
     analog_db = None if a.analog_db.lower() == "none" else float(a.analog_db)
     pcm = AlsaOut(a.device, a.format, a.period, a.periods, stats, analog_db, open_timeout=a.open_timeout)
     fifo = Fifo()
     dsp = Dsp(a.dsp_config, OUT_RATE) if Dsp else None
     if dsp is None:
         log(f"WARNING: DSP disabled ({DSP_IMPORT_ERROR}); install python3-scipy. Running as plain passthrough.")
-    reader = PicoReader(fifo, stats, a.tty, a.sim_drift_ppm)
+    reader = InputReader(fifo, stats, a.input, a.tty, a.capture_device, a.capture_source, a.sim_drift_ppm)
     if dsp:
         reader.dec.night = lambda: bool(dsp.cfg["night_mode"])
     reader.start()
@@ -579,11 +689,11 @@ def main():
                 stats["latency_ms"] = round(1000 * float(np.median(lat_hist)), 1)
                 stats["latency_out_ms"] = round(1000 * queued / OUT_RATE, 1)
         if now - t_status >= a.status_every:
-            log(f"status link={stats['link']} mode={stats['mode']} codec={stats['codec']} fs_in={stats['fs_in']} "
+            log(f"status input={stats['input']} link={stats['link']} mode={stats['mode']} codec={stats['codec']} fs_in={stats['fs_in']} "
                 f"in_rate={stats.get('in_rate', 0):.1f} level={ctl.level_ms:.1f}ms corr={ppm_acc / max(1, ppm_n):+.1f}ppm "
                 f"bursts={stats['bursts']} underruns={stats['underruns']} overflows={stats['overflows']} "
                 f"recenters={stats['recenters']} settle={stats['settle_ms']}ms decode_err={stats['decode_err']} "
-                f"xruns={stats['xruns']} latency={stats['latency_ms']}ms")
+                f"xruns={stats['xruns']} in_xruns={stats['in_xruns']} latency={stats['latency_ms']}ms")
             t_status, ppm_acc, ppm_n = now, 0.0, 0
     reader.stop = True
     if tap:
