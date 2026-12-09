@@ -315,6 +315,16 @@ try:
 except ValueError:
     check("rejects 60 ms rear delay", True)
 
+# interface output level: stored in 1 dB steps within -30..0, default 0
+check("analog level: default 0 dB", D.validate({})["analog_db"] == 0.0)
+check("analog level: rounded to 1 dB steps", D.validate({"analog_db": -6.4})["analog_db"] == -6.0)
+for bad in (-31, 1):
+    try:
+        D.validate({"analog_db": bad})
+        check(f"analog level: rejects {bad} dB", False)
+    except ValueError:
+        check(f"analog level: rejects {bad} dB", True)
+
 # 12. speed
 dsp, _ = make()
 dsp.update({"channels": {c: {"peq": [{"type": "peak", "freq": 100 * (k + 1), "q": 2, "gain_db": -3} for k in range(5)]}

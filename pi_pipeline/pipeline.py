@@ -503,8 +503,9 @@ def main():
     ap.add_argument("--open-timeout", type=float, default=0.0,
                     help="give up if the output device cannot be opened for this many seconds (0 = retry forever)")
     ap.add_argument("--tap-post", help="write the post-DSP output (float32, 6ch interleaved) to this file")
-    ap.add_argument("--analog-db", default="0",
-                    help="interface analog output level applied on every open (ALSA mixer 'Speaker'); 'none' to leave it")
+    ap.add_argument("--analog-db", default="config",
+                    help="interface analog output level (ALSA mixer 'Speaker'), applied on every open: 'config' follows "
+                         "analog_db in the DSP config (set from the control page), a number fixes it, 'none' leaves it")
     ap.add_argument("--seconds", type=float, default=0, help="exit after this long (0 = run forever)")
     ap.add_argument("--status-every", type=float, default=2.0)
     ap.add_argument("--tap", help="also write the produced output (float32, 6ch interleaved) to this file")
@@ -529,12 +530,16 @@ def main():
 
     stats = collections.defaultdict(int)
     stats.update(mode="idle", codec="-", link="starting", fs_in=0, input="")
-    analog_db = None if a.analog_db.lower() == "none" else float(a.analog_db)
-    pcm = AlsaOut(a.device, a.format, a.period, a.periods, stats, analog_db, open_timeout=a.open_timeout)
-    fifo = Fifo()
     dsp = Dsp(a.dsp_config, OUT_RATE) if Dsp else None
     if dsp is None:
         log(f"WARNING: DSP disabled ({DSP_IMPORT_ERROR}); install python3-scipy. Running as plain passthrough.")
+    analog_cfg = a.analog_db.lower() == "config"
+    if analog_cfg:
+        analog_db = float(dsp.cfg["analog_db"]) if dsp else 0.0
+    else:
+        analog_db = None if a.analog_db.lower() == "none" else float(a.analog_db)
+    pcm = AlsaOut(a.device, a.format, a.period, a.periods, stats, analog_db, open_timeout=a.open_timeout)
+    fifo = Fifo()
     reader = InputReader(fifo, stats, a.input, a.tty, a.capture_device, a.capture_source, a.sim_drift_ppm)
     if dsp:
         reader.dec.night = lambda: bool(dsp.cfg["night_mode"])
@@ -594,6 +599,10 @@ def main():
             if dsp.cfg["night_mode"] != night:
                 night = dsp.cfg["night_mode"]
                 night_changed()
+            if analog_cfg and dsp.cfg["analog_db"] != pcm.analog_db:
+                # amixer takes a few ms to start: keep it off the output loop
+                pcm.analog_db = dsp.cfg["analog_db"]
+                threading.Thread(target=pcm._set_analog_level, daemon=True).start()
         if ctl is not None:
             stats["level_ms"] = round(ctl.level_ms, 1)
             stats["corr_ppm"] = round(ctl.ppm, 1)

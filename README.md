@@ -133,6 +133,7 @@ TORX147L 출력을 GP2로 받아, PIO 프로그램이 BMC 셀의 길이(1T/2T/3T
 - Up-MixWow
 - 채널 레벨, 20밴드 GEQ
 - 크로스오버, 딜레이, 테스트 노이즈
+- 출력 레벨: MAYA 아날로그 볼륨(−30..0 dB). 앰프에 맞춰 한 번 정해 두는 최대 출력입니다
 - JSON 직접 편집
 
 API 목록은 [`pi_pipeline/web.py`](pi_pipeline/web.py) 머리말에 있습니다. **인증이 없으니** 집 네트워크나 Tailscale 안에서만 쓰세요.

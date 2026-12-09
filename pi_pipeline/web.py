@@ -11,6 +11,7 @@ Home Assistant's REST integrations).
   POST /api/geq          {"band": 10, "db": 3} or {"gains_db": [20 values]} or {"enabled": false} or {"flat": true}
   POST /api/upmix        {"enabled": true | false | "toggle"} and/or rear_delay_ms, rear_db, width, focus, bass
   POST /api/config       partial DSP config, e.g. {"channels": {"FC": {"trim_db": 2}}}
+                         or {"analog_db": -6}: the interface's output level (-30..0, 1 dB steps)
   POST /api/test         {"channel": "RL", "seconds": 5}   pink noise for level calibration
   GET  /room             room correction page (browsers allow the microphone over https only)
   POST /api/room/preview {"meas": {"FL": [20 band dB], ...}, "floor": [20 band dB]}
@@ -110,6 +111,8 @@ border:1px solid var(--line);border-radius:8px;padding:8px}
   <input class="num" id="xo" type="number" min="30" max="250" step="5" style="flex:0 0 90px"><span style="flex:0">Hz</span></div>
  <table><thead><tr><th>채널</th><th>딜레이 ms</th><th>테스트 노이즈</th></tr></thead><tbody id="spk"></tbody></table>
  <div class="row" style="margin-top:10px"><button class="pri" id="savespk">저장</button></div>
+ <div class="um" style="margin-top:16px"><label for="an">출력 레벨</label><input type="range" id="an" min="-30" max="0" step="1"><span id="anv"></span></div>
+ <div class="msg" style="padding:4px 2px 0">MAYA 아날로그 출력 (최대 0 dB). 앰프가 찢어지지 않게 한 번 맞춰 두는 값이고, 평소 소리 크기는 마스터 볼륨으로 조절하세요.</div>
 </div>
 <div class="card"><h2>룸 코렉션</h2><a id="roomlink" style="color:var(--acc)">폰 마이크로 측정하기</a></div>
 <div class="card"><h2>고급 설정 (JSON: PEQ 등)</h2>
@@ -155,6 +158,7 @@ function render(s){
   $("ch-"+c).classList.toggle("muted",v.mute);document.querySelector(`[data-m="${c}"]`).className=v.mute?"act":"";
   const dl=document.querySelector(`#spk input[data-c="${c}"]`);if(!busy.has(dl))dl.value=v.delay_ms}
  if(!busy.has($("xo")))$("xo").value=cfg.bass_management.crossover_hz;
+ if(!busy.has($("an"))){$("an").value=cfg.analog_db;$("anv").textContent=(+cfg.analog_db).toFixed(0)+" dB"}
  cfg.geq.gains_db.forEach((g,i)=>{const sl=document.querySelector(`[data-b="${i}"]`);if(!busy.has(sl))sl.value=g;
   $("gv"+i).textContent=(g>0?"+":"")+(+g).toFixed(1).replace(".0","")});
  $("geqon").textContent=cfg.geq.enabled?"EQ 켜짐":"EQ 꺼짐";$("geqon").className=cfg.geq.enabled?"pri":"";
@@ -182,6 +186,8 @@ $("chs").addEventListener("change",e=>{const c=e.target.dataset.c;if(c&&e.target
 $("chs").addEventListener("click",e=>{const b=e.target;if(b.dataset.d)act("/api/channel",{channel:b.dataset.c,delta:+b.dataset.d});
  if(b.dataset.m)act("/api/channel",{channel:b.dataset.m,mute:"toggle"})});
 $("spk").addEventListener("click",async e=>{const c=e.target.dataset.t;if(c){await api("/api/test",{channel:c,seconds:5});msg(`${NAME[c]} 테스트 노이즈 5초`)}});
+$("an").oninput=e=>{$("anv").textContent=(+e.target.value).toFixed(0)+" dB"};
+$("an").onchange=e=>act("/api/config",{analog_db:+e.target.value});
 $("savespk").onclick=async()=>{const ch={};document.querySelectorAll("#spk input").forEach(i=>{ch[i.dataset.c]={delay_ms:+i.value}});
  await act("/api/config",{channels:ch,bass_management:{crossover_hz:+$("xo").value}});msg("저장했습니다")};
 $("roomlink").href="https://"+location.hostname+":"+HTTPS_PORT+"/room";

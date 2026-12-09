@@ -45,6 +45,9 @@ DEFAULT_CONFIG = {
     "volume_db": -10.0,          # master digital gain; 0 dB = unity. Headroom for bass summing + LFE +10 dB
     "mute": False,
     "night_mode": False,         # AC-3 dynamic range compression (decoder drc_scale 1 instead of 0)
+    # the interface's own output level (MAYA 'Speaker', 1 dB steps, -30..0): a set-and-forget
+    # ceiling for the amp, applied by pipeline.py; everyday volume is volume_db
+    "analog_db": 0.0,
     # "5.1": six outputs with bass management; "stereo": a 2-channel amp on FL/FR gets
     # a full-range downmix (no bass management), the other outputs stay silent
     "output_mode": "5.1",
@@ -237,7 +240,7 @@ class UpMixWow:
 def validate(cfg):
     """Merge onto the defaults and check ranges; raises ValueError with a message."""
     out = copy.deepcopy(DEFAULT_CONFIG)
-    for k in ("volume_db", "mute", "night_mode", "output_mode"):
+    for k in ("volume_db", "mute", "night_mode", "output_mode", "analog_db"):
         if k in cfg:
             out[k] = cfg[k]
     out["downmix"].update(cfg.get("downmix", {}))
@@ -270,6 +273,9 @@ def validate(cfg):
         out["channels"][c].update(v)
     if not -90 <= float(out["volume_db"]) <= 0:
         raise ValueError("volume_db must be within -90..0")
+    if not -30 <= float(out["analog_db"]) <= 0:
+        raise ValueError("analog_db must be within -30..0")
+    out["analog_db"] = float(round(float(out["analog_db"])))
     bm = out["bass_management"]
     if not 30 <= float(bm["crossover_hz"]) <= 250:
         raise ValueError("crossover_hz must be within 30..250")
