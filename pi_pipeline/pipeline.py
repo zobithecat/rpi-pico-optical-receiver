@@ -503,7 +503,7 @@ def main():
     ap.add_argument("--open-timeout", type=float, default=0.0,
                     help="give up if the output device cannot be opened for this many seconds (0 = retry forever)")
     ap.add_argument("--tap-post", help="write the post-DSP output (float32, 6ch interleaved) to this file")
-    ap.add_argument("--analog-db", default="-3",
+    ap.add_argument("--analog-db", default="0",
                     help="interface analog output level applied on every open (ALSA mixer 'Speaker'); 'none' to leave it")
     ap.add_argument("--seconds", type=float, default=0, help="exit after this long (0 = run forever)")
     ap.add_argument("--status-every", type=float, default=2.0)
